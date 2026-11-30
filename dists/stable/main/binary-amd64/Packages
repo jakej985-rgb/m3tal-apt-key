@@ -1624,6 +1624,22 @@ SHA512: ded6fee39f19132f9cf880d2c861b4e6a07813700677ac76afbd01947fab0a9b076e6da4
 Description: M3TAL official plugin for m3tal-samba-nfs
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-smart
+Architecture: amd64
+Version: 0.2.1
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-smart/m3tal-plugin-smart_0.2.1_amd64.deb
+Size: 848470
+MD5sum: 5a562de7930686062a76ce427a6d9be8
+SHA1: e4bc8eec4a16c6cda7955398e5966740d38749d8
+SHA256: 8e8185fbc70798d8fa44ea035a707c09d064bab8403b3e5eba56c25c8c6bd83b
+SHA512: 9aabe8c9bd3b268efa5721de9922b01080fb2741eab025d5a4be425493f3e42bbae6ade195ca57a660ee8f417ca3d2e71837383a6e33d970fa8ed3a2e134f900
+Description: M3TAL official plugin for m3tal-smart
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: monster-lab
 Architecture: amd64
 Version: 0.3.0
