@@ -842,6 +842,22 @@ Description: M3TAL Core — embedded Web GUI dashboard, system monitor, settings
  All workload features are provided by external plugins.
 License: MIT
 
+Package: m3tal-plugin-assistant
+Architecture: amd64
+Version: 0.2.1
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-assistant/m3tal-plugin-assistant_0.2.1_amd64.deb
+Size: 2424514
+MD5sum: fb5de1bda77a1a3ae4a1bbc6ac9e6d39
+SHA1: 5122e0bd52a0c9869d1ebfca88079bf670fc0a43
+SHA256: e7d90727dbb02672a1b3dd4066b36600c582b62a5185b0a4939d47adea5b79cb
+SHA512: 1e4b6e2b13e6763b7963afca41f0c00158a96d44e6f87778632a59c7d38b944382fd92bc7a832bd65669c5f275ee54e64125f53bfab3b99cbc28c84ba31a6e2d
+Description: M3TAL official plugin for m3tal-assistant
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-compose
 Architecture: amd64
 Version: 0.2.0
