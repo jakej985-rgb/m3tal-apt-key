@@ -858,6 +858,22 @@ SHA512: 1e4b6e2b13e6763b7963afca41f0c00158a96d44e6f87778632a59c7d38b944382fd92bc
 Description: M3TAL official plugin for m3tal-assistant
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-bench
+Architecture: amd64
+Version: 0.2.1
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-bench/m3tal-plugin-bench_0.2.1_amd64.deb
+Size: 844466
+MD5sum: a6aec8378e8aed1a6317a88de24c1328
+SHA1: 42d7d8cd42a7dadcc620a1d705560113e309d610
+SHA256: 77f7be031abe71b31e1eef152a10d1d26bc751163360132563a3eebe5b2c3965
+SHA512: 7515b8f10c989bafc744532dcf572fd66f136d1f0fb409671077bfc7b6296c0a3dcf1400195fc8a94b6e6ad90515805b6978ec5fa1265c88f9b0c94724143274
+Description: M3TAL official plugin for m3tal-bench
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-compose
 Architecture: amd64
 Version: 0.2.0
