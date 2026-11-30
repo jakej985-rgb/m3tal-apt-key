@@ -2,19 +2,19 @@ Origin: M3TAL
 Label: M3TAL
 Suite: stable
 Codename: stable
-Date: Mon, 30 Nov 2026 17:38:28 +0000
+Date: Mon, 30 Nov 2026 17:38:46 +0000
 Architectures: amd64
 Components: main
 Description: M3TAL Central Ecosystem APT Repository
 MD5Sum:
- 58e383448a3902d82dd6223410b10765            77298 main/binary-amd64/Packages
- 7441b3daccd211eb74e3978e524857f0            20541 main/binary-amd64/Packages.gz
+ d45cbc1794c1a1bf2b096b4eaa3bf47b            77984 main/binary-amd64/Packages
+ 047ba56b025ce45b112607a281eabdf7            20719 main/binary-amd64/Packages.gz
 SHA1:
- 0637aeeba8144a02bcc5f133606fb095f99bb20b            77298 main/binary-amd64/Packages
- 288b5464200e4b046d3a46159869361c1355ac0b            20541 main/binary-amd64/Packages.gz
+ 807f37ab160a85454eb423081e2ad0eff86c7900            77984 main/binary-amd64/Packages
+ 93e610e0f951b10e1b55411a8b921232155b3b37            20719 main/binary-amd64/Packages.gz
 SHA256:
- 535e459792c2344f03da4d070cdeac66fd1d6d83bf212064e88b79d3e546f898            77298 main/binary-amd64/Packages
- 873ed7446d1b355f7b80f53fe7bdc2f188d6916d6b0f555da4f9b4c642456720            20541 main/binary-amd64/Packages.gz
+ 5c4bb896692c67954e4d7a5df84a7c792b6561e6b7b03221ed6be11d978a38f7            77984 main/binary-amd64/Packages
+ 7c45531904e39128ad27343fffaf162a2353877b388c2ee82d2ce7cd1f40a39b            20719 main/binary-amd64/Packages.gz
 SHA512:
- 2c252c5dc9c7a4f7f72031913c7e76eaded2cf8122008b2b6008d47cb712e7b533e536735f75528e40e5f09362a6d32372d063dcff558cfa5ce76c47edb0b9e4            77298 main/binary-amd64/Packages
- e8d7aaeb02bfb6b13f00a70f33b63506cace0f5c402775ff58bef637acfd9a2c1034cc1bd4f187043fecf6b73f8441b84a992e439bbdce31d4ec63366e63e191            20541 main/binary-amd64/Packages.gz
+ 8359f695efab83e46d9b6265330a3f29cbac66705194c41e9ae7fd9c4c1552818a8ecd3b11253d654c4b962b9df79c91d19bd6ecffcdb015ca7923f3248747f7            77984 main/binary-amd64/Packages
+ 0f0adb2bea97e15e3994be22d3cebfe3eea0b825953140b2e7239b630cab3845a0e92db8bd9b28ab6d9be4ce9d750089e57ef486c082e8259416530c605217ce            20719 main/binary-amd64/Packages.gz
