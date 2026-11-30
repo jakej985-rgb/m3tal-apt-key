@@ -1672,6 +1672,22 @@ SHA512: 015fcb316271a028b4290d60129ef0cac5be9920004d1f28ffe509b00559699567defc51
 Description: M3TAL official plugin for m3tal-traefik
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-vpn
+Architecture: amd64
+Version: 0.2.1
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-vpn/m3tal-plugin-vpn_0.2.1_amd64.deb
+Size: 842490
+MD5sum: 24614d018ed37f8f570f7160b7c19b35
+SHA1: 93948784ab1f0c731822ca7aa504b2d7a67e2518
+SHA256: cb2bae1e0b785c52ff26a608d965f7dc4e293e94fe1ca48b77d5dfb477664539
+SHA512: 6246d51c33067630658c269ca9ca57c4e9d8f714608cdd5824c85a79aa6de78623b8e744d499c2cd6114b39eef8cc24ac898b4964b5a7bf655398c5f9dcf528c
+Description: M3TAL official plugin for m3tal-vpn
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: monster-lab
 Architecture: amd64
 Version: 0.3.0
