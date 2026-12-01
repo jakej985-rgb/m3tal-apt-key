@@ -1,0 +1,186 @@
+name: Admin Remove Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_id:
+        description: "Registry id and Debian package name to remove"
+        required: true
+        type: string
+      confirm:
+        description: 'Type "remove" to authorize registry and pool deletion'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  statuses: write
+
+concurrency:
+  group: apt-main-writer
+  cancel-in-progress: false
+
+jobs:
+  remove-and-rebuild:
+    name: Remove package and rebuild signed index
+    runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.publish.outputs.commit_sha }}
+    steps:
+      - name: Validate inputs
+        env:
+          PACKAGE_ID: ${{ inputs.package_id }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM" != "remove" ]; then
+            echo "::error::Confirmation input must be exactly 'remove'."
+            exit 1
+          fi
+          if ! printf '%s' "$PACKAGE_ID" | grep -Eq '^[a-z0-9][a-z0-9+.-]+$'; then
+            echo "::error::Invalid package id: $PACKAGE_ID"
+            exit 1
+          fi
+          case "$PACKAGE_ID" in
+            m3tal|m3tal-core)
+              echo "::error::Refusing to remove protected core package $PACKAGE_ID."
+              exit 1
+              ;;
+          esac
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gnupg dpkg-dev
+          python3 -m pip install --upgrade pip pyyaml
+
+      - name: Configure GPG signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY || secrets.GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            echo "::error::No GPG private key configured; refusing to publish unsigned indexes."
+            exit 1
+          fi
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+
+      - name: Write removal helper
+        run: |
+          cat > /tmp/remove_package.py <<'PY'
+          import glob
+          import os
+          import sys
+          from pathlib import Path
+
+          import yaml
+
+          pkg = sys.argv[1]
+          registry = Path("registry/packages.yml")
+          text = registry.read_text()
+          lines = text.splitlines(keepends=True)
+
+          start = None
+          for i, line in enumerate(lines):
+              if line.rstrip("\n") == f"- id: {pkg}":
+                  start = i
+                  break
+
+          pool_files = sorted(
+              glob.glob(f"pool/main/{pkg}/*.deb") + glob.glob(f"pool/main/{pkg}_*.deb")
+          )
+          if start is None and not pool_files:
+              raise SystemExit(
+                  f"Nothing to remove for {pkg}: not in registry and no active pool builds"
+              )
+
+          if start is not None:
+              end = len(lines)
+              for j in range(start + 1, len(lines)):
+                  if lines[j].startswith("- id: "):
+                      end = j
+                      break
+              new_text = "".join(lines[:start] + lines[end:])
+              data = yaml.safe_load(new_text)
+              ids = [entry.get("id") for entry in data.get("packages", [])]
+              if pkg in ids:
+                  raise SystemExit(f"Registry removal failed: {pkg} still present")
+              if len(ids) != len(set(ids)):
+                  raise SystemExit("Registry removal produced duplicate ids")
+              registry.write_text(new_text)
+
+          for path in pool_files:
+              os.remove(path)
+              print(f"removed {path}")
+
+          for doc in ("docs/package-registry.md", "docs/ecosystem-distribution.md"):
+              doc_path = Path(doc)
+              if not doc_path.exists():
+                  continue
+              doc_lines = doc_path.read_text().splitlines(keepends=True)
+              kept = [line for line in doc_lines if f"| `{pkg}` |" not in line]
+              if len(kept) != len(doc_lines):
+                  doc_path.write_text("".join(kept))
+                  print(f"removed {len(doc_lines) - len(kept)} doc row(s) from {doc}")
+
+          print(f"registry_block_removed={start is not None}")
+          print(f"pool_files_removed={len(pool_files)}")
+          PY
+
+      - name: Commit removal with regenerated signed metadata
+        id: publish
+        env:
+          PACKAGE_ID: ${{ inputs.package_id }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE || secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 /tmp/remove_package.py "$PACKAGE_ID"
+            python3 scripts/publish_package.py --regenerate-indexes --sign
+            python3 scripts/validate_registry.py
+            python3 scripts/validate_repository.py --strict --skip-container-test
+            if grep -R -q "^Package: ${PACKAGE_ID}$" dists/; then
+              echo "::error::${PACKAGE_ID} is still advertised by the regenerated index."
+              exit 1
+            fi
+            if find pool/main -name "${PACKAGE_ID}_*.deb" -print -quit | grep -q .; then
+              echo "::error::${PACKAGE_ID} still has active pool builds."
+              exit 1
+            fi
+            git add registry/packages.yml pool/ dists/ docs/
+            if git diff --staged --quiet; then
+              echo "No changes to commit; package is already removed."
+              echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m "chore(repo): remove ${PACKAGE_ID} from registry and pool [skip ci]"
+            if git push origin HEAD:main; then
+              echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push raced with another writer; retrying (attempt $attempt/5)."
+            sleep "$((attempt * 2))"
+          done
+          echo "::error::Could not publish removal after five attempts."
+          exit 1
+
+  validate-and-deploy:
+    needs: [remove-and-rebuild]
+    uses: ./.github/workflows/ci-validation.yml
+    with:
+      ref: ${{ needs.remove-and-rebuild.outputs.commit_sha }}
+    secrets: inherit
