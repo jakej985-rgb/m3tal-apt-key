@@ -147,7 +147,6 @@ This repo does not build application binaries and does not supervise installed s
 | `m3tal-plugin-compose` | `0.6.0` | published | `jakej985-rgb/m3tal-plugins` | Compose orchestration plugin |
 | `m3tal-plugin-docker-monitor` | `0.8.1` | published | `jakej985-rgb/m3tal-plugins` | Docker monitoring plugin |
 | `m3tal-plugin-mesh` | `0.5.0` | published | `jakej985-rgb/m3tal-plugins` | Mesh networking base plugin |
-| `m3tal-plugin-mesh-cluster` | `0.4.1` | published | `jakej985-rgb/m3tal-plugins` | Cluster mesh coordination |
 | `m3tal-plugin-mesh-node` | `0.4.1` | published | `jakej985-rgb/m3tal-plugins` | Per-node mesh agent |
 | `m3tal-core` | `1.0.0` | planned | `jakej985-rgb/m3tal-core` | Ecosystem runtime/topology |
 | `m3tal-api` | `0.1.0` | planned | `jakej985-rgb/m3tal-api` | Standalone API daemon |

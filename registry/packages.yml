@@ -135,33 +135,6 @@ packages:
   dependencies:
     runtime:
     - m3tal
-- id: m3tal-plugin-mesh-cluster
-  name: m3tal-plugin-mesh-cluster
-  source_repo: jakej985-rgb/m3tal-plugins
-  type: library
-  status: published
-  supported_architectures:
-  - amd64
-  publication:
-    component: main
-    distribution: stable
-    pool_path: pool/main/m3tal-plugin-mesh-cluster
-    retention_count: 5
-    auto_publish: true
-  metadata:
-    latest_version: 0.8.2
-    section: net
-    priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal plugin for cluster-level mesh coordination
-
-      Cluster management companion to m3tal-plugin-mesh.
-
-      '
-  dependencies:
-    runtime:
-    - m3tal-plugin-mesh
 - id: m3tal-plugin-mesh-node
   name: m3tal-plugin-mesh-node
   source_repo: jakej985-rgb/m3tal-plugins
