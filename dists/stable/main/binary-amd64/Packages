@@ -1752,6 +1752,22 @@ SHA512: 9aabe8c9bd3b268efa5721de9922b01080fb2741eab025d5a4be425493f3e42bbae6ade1
 Description: M3TAL official plugin for m3tal-smart
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-smart
+Architecture: amd64
+Version: 0.2.2
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-smart/m3tal-plugin-smart_0.2.2_amd64.deb
+Size: 849598
+MD5sum: d9ea219b96e2b745609e07b7854f540b
+SHA1: 446d7a02b09f5954933cc253e91808ffe0b386da
+SHA256: 1f4ef6f3f3e553f7acf5352baa61d085aa95d99b8b7ea079c2b8f39f3689e35f
+SHA512: 40f2959d2047d3f904ac8fe296c1c9625933ad0292cfe2f2060e590ba5eab4ed1a82a22373f2db743cd1cdfd268b5168309953272abef3b77fce616968188cde
+Description: M3TAL official plugin for m3tal-smart
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-traefik
 Architecture: amd64
 Version: 0.2.1
