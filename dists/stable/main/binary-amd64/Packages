@@ -1434,6 +1434,22 @@ SHA512: 51ad8c47d405019bba9b2e24e9364548e06ad8d814837e02d1484048f6cda486d3bbd471
 Description: M3TAL official plugin for m3tal-mesh
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-mesh
+Architecture: amd64
+Version: 0.8.2
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-mesh/m3tal-plugin-mesh_0.8.2_amd64.deb
+Size: 4462080
+MD5sum: cae84f2f3bf6d8b44593995680436ec6
+SHA1: 67492b74efa341ed2cf228df321b5e8dbba13a3c
+SHA256: cc3d32e477492df316fc0fc44ad313933e2c987220633781e0a31f6497b666aa
+SHA512: c01f09c130229ea4b390d72380af3d792f7c70dbfe578a8f4ef8e10b2ce8953d001d124ed43872fc6f574b6f141d371b8553537c1765f698ec3bdaf99254ece0
+Description: M3TAL official plugin for m3tal-mesh
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-mesh-cluster
 Architecture: amd64
 Version: 0.3.0
