@@ -1274,6 +1274,22 @@ SHA512: ea2e3957d7acad27ce8bfd1cd6bc6993077d5e2c123322d8115f85b5306ada1060b6d44c
 Description: M3TAL official plugin for m3tal-docker
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-docker-monitor
+Architecture: amd64
+Version: 0.10.3
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-docker-monitor/m3tal-plugin-docker-monitor_0.10.3_amd64.deb
+Size: 1178056
+MD5sum: 441d1332105f969ed9147bbe91c4adab
+SHA1: 510ed900648f40399077dfc8251b3347f06a9d40
+SHA256: 9211263c79345e79c516cd4e50363bb86235b71bee627d6a77946c87c7f3d729
+SHA512: 8dcee37f05ba927278e771d4056ce8dbfc23ba9a8a534f6acb2d796ad2891e839c1928b33d25a64533ad2070fe53dc028aee09e815ce6029b89ff226c2f478d9
+Description: M3TAL official plugin for m3tal-docker
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-mesh
 Architecture: amd64
 Version: 0.2.0
