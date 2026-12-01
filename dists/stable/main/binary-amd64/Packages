@@ -1576,6 +1576,24 @@ Description: M3TAL Mesh Cluster Metapackage (Full Peer: Send + Receive)
  Installs the unified m3tal-mesh plugin (which includes both the fleet
  dashboard and the telemetry broadcaster; m3tal-mesh-node is deprecated).
 
+Package: m3tal-plugin-mesh-cluster
+Architecture: amd64
+Version: 0.8.2
+Priority: optional
+Section: utils
+Maintainer: jakej985-rgb <jakej985@gmail.com>
+Depends: m3tal-plugin-mesh (>= 0.8.2)
+Filename: pool/main/m3tal-plugin-mesh-cluster/m3tal-plugin-mesh-cluster_0.8.2_amd64.deb
+Size: 920
+MD5sum: 7404f62181af05bcb4ae105192297978
+SHA1: 207b5d6495e349544124ac7ab1bbd7cd40ff2afb
+SHA256: f08565ea60bfc3f66d0c54cc0691aff6cbab47431ab972d807a15f7f719f2ab9
+SHA512: ab8b7640744b938a3fd29bb56cbce382b8065a5d667b44f2b48af8c37d1de28c1d8e6d09b86f2209cc43e2598f94efd93da16c298fc29129a9d60685927c25fe
+Description: M3TAL Mesh Cluster Metapackage (Full Peer: Send + Receive)
+ Personal Cloud & Fleet Federation Metapackage.
+ Installs the unified m3tal-mesh plugin (which includes both the fleet
+ dashboard and the telemetry broadcaster; m3tal-mesh-node is deprecated).
+
 Package: m3tal-plugin-mesh-node
 Architecture: amd64
 Version: 0.4.1
