@@ -1693,6 +1693,22 @@ SHA512: 60a062589424a3f69c80742daee0ccce64986791ed3d698d935282af1d7f89f721e82e75
 Description: M3TAL official plugin for m3tal-mesh-node
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-ops-console
+Architecture: amd64
+Version: 0.1.1
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-ops-console/m3tal-plugin-ops-console_0.1.1_amd64.deb
+Size: 3186192
+MD5sum: 60d5361d4c5e8a0e69ab16a657888105
+SHA1: c4ee293b9b132d89db0d657d5e764916b2285394
+SHA256: e2738de9cdc961dc0bb44980ac027c2df6bb42c4b91bb731c2de3b805bc281a7
+SHA512: 84c18d530e828796cfb5bedc9be13aaf79bd55a9ec6da3869871c5e60b5791d1b28ad0317627051a04eedd93cd04ed4a71af98233874b19fe7f89cc206d4e1ce
+Description: M3TAL official plugin for m3tal-ops-console
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-samba-nfs
 Architecture: amd64
 Version: 0.1.1
