@@ -893,6 +893,23 @@ Description: M3TAL Core — embedded Web GUI dashboard, system monitor, settings
  All workload features are provided by external plugins.
 License: MIT
 
+Package: m3tal
+Architecture: amd64
+Version: 0.25.7
+Priority: optional
+Section: utils
+Maintainer: Jake Johnson <jake@m3tal.io>
+Installed-Size: 20361
+Filename: pool/main/m3tal/m3tal_0.25.7_amd64.deb
+Size: 11272230
+MD5sum: 28d84bfc711b532df9ff3fc7fa68347b
+SHA1: 364f1ed4ad32fe20e305d2cd499d39dc52f442b5
+SHA256: 9968d5f969367adbb3b1ed0c4e65b5a9a7996182330d407ef85681417464a068
+SHA512: d9b6ee94e02bf9020cf5bfe52827784763474587250f48750ffe73e8a3d745fffe0ac24260a95468c9949783bd459648fe56dbafa02c97294cf9109531342d0e
+Description: M3TAL Core — embedded Web GUI dashboard, system monitor, settings, GPU telemetry, and plugin host.
+ All workload features are provided by external plugins.
+License: MIT
+
 Package: m3tal-plugin-assistant
 Architecture: amd64
 Version: 0.2.1
