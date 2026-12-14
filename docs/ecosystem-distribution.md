@@ -150,7 +150,6 @@ This repo does not build application binaries and does not supervise installed s
 | `m3tal-plugin-mesh-node` | `0.4.1` | published | `jakej985-rgb/m3tal-plugins` | Per-node mesh agent |
 | `m3tal-core` | `1.0.0` | planned | `jakej985-rgb/m3tal-core` | Ecosystem runtime/topology |
 | `m3tal-api` | `0.1.0` | planned | `jakej985-rgb/m3tal-api` | Standalone API daemon |
-| `m3tal-godash` | `0.1.0` | planned | `jakej985-rgb/m3tal-godash` | Telemetry dashboard service |
 | `m3tal-stack` | `0.1.0` | planned | `jakej985-rgb/m3tal-stack` | Stack lifecycle CLI |
 | `monster-lab` | `0.1.4` | planned | `jakej985-rgb/Monster-Lab` | STEM robotics studio |
 | `red-music-locker` | `1.0.0` | planned | `jakej985-rgb/red-music-locker` | Audio locker daemon |
