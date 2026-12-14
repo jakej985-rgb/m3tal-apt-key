@@ -25,13 +25,13 @@ Under the Central Keyring Architecture:
   ```bash
   curl -fsSL https://jakej985-rgb.github.io/m3tal-apt-key/install.sh | sudo bash
   ```
-- All ecosystem applications (e.g. `monster-lab`, `m3tal-core`, `m3tal-godash`, `specs-n-parts`, `shop-manager`, etc.) **push their `.deb` packages directly to `m3tal-apt-key`**.
+- All ecosystem applications (e.g. `monster-lab`, `m3tal-core`, `specs-n-parts`, `shop-manager`, etc.) **push their `.deb` packages directly to `m3tal-apt-key`**.
 - The central repository validates incoming packages, stages them into the structured pool, regenerates package indexes (`Packages`, `Packages.gz`, `Release`), and signs the repository with the central M3tal GPG key.
 
 ```
 +-------------------------------------------------------------------------+
 |                          Application Repositories                       |
-|   (Monster-Lab, m3tal-core, m3tal-godash, specs-n-parts, shop-manager)  |
+|   (Monster-Lab, m3tal-core, specs-n-parts, shop-manager)                |
 +-------------------------------------------------------------------------+
        |                                                    |
        | Local Push:                                        | CI/CD Push:
