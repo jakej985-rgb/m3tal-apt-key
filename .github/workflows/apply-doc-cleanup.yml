@@ -1,6 +1,7 @@
 name: Apply documentation cleanup
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - docs/remove-godash-refs
@@ -10,7 +11,6 @@ permissions:
 
 jobs:
   cleanup:
-    if: contains(github.event.head_commit.message, 'm3tal-godash')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
