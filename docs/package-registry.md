@@ -117,7 +117,6 @@ Each entry under `packages:` specifies:
 | `m3tal-plugin-mesh-node` | `m3tal-plugin-mesh-node` | `library` | `published` | `0.4.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-core` | `m3tal-core` | `core-system` | `planned` | `1.0.0` | `amd64` | `jakej985-rgb/m3tal-core` |
 | `m3tal-api` | `m3tal-api` | `service` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-api` |
-| `m3tal-godash` | `m3tal-godash` | `service` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-godash` |
 | `m3tal-stack` | `m3tal-stack` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-stack` |
 | `monster-lab` | `monster-lab` | `desktop` | `planned` | `0.1.4` | `amd64` | `jakej985-rgb/Monster-Lab` |
 | `red-music-locker` | `red-music-locker` | `service` | `planned` | `1.0.0` | `amd64` | `jakej985-rgb/red-music-locker` |
