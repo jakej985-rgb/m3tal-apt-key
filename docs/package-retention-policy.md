@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Problem Statement
 
-The M3tal APT repository serves as the central Debian package distribution host for the M3tal orchestration ecosystem. The `m3tal` package is currently versioned on the `0.x` line; the current candidate is `0.24.6`. An earlier `1.x` line (`1.0.x` through `1.1.62`) was published historically and has been **retired** — those versions are no longer part of the active index and must not be referenced as current.
+The M3tal APT repository serves as the central Debian package distribution host for the M3tal orchestration ecosystem. The `m3tal` package is currently versioned on the `0.x` line; the current candidate is `0.25.8`. An earlier `1.x` line (`1.0.x` through `1.1.62`) was published historically and has been **retired** — those versions are no longer part of the active index and must not be referenced as current.
 
 ### 1.1 Empirical Baseline Metrics
 - **Current Pool**: 65 `.deb` packages across six published packages (`m3tal` plus five `m3tal-plugin-*` packages), all `amd64`.
@@ -34,7 +34,7 @@ The M3tal retention engine enforces a deterministic, multi-tiered lifecycle mode
 
 | Tier | Classification | Criteria | Action |
 | :--- | :--- | :--- | :--- |
-| **Tier 0** | **Current Candidate** | Highest semantic Debian version across the entire repository (currently `0.24.6` for `m3tal`). | **Mandatory Retain**. Cannot be pruned under any circumstances. |
+| **Tier 0** | **Current Candidate** | Highest semantic Debian version across the entire repository (currently `0.25.8` for `m3tal`). | **Mandatory Retain**. Cannot be pruned under any circumstances. |
 | **Tier 1** | **Pinned Milestones** | Explicitly designated landmark or LTS releases (`0.24.0`, `0.24.5`, `0.24.6`, or custom pins). | **Mandatory Retain**. Preserves foundational history and long-term compatibility. |
 | **Tier 2** | **Recent Active Window** | Top $N$ most recent releases within each active or supported series (default $N=5$). | **Retain Active**. Accommodates rollback requirements for existing deployments. |
 | **Tier 3** | **Obsolete / Deprecated** | Releases older than the recent window not covered by milestone pins. | **Prune Candidate**. Transitioned to archive/snapshot manifest and removed from active pool. |

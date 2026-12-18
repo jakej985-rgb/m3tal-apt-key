@@ -62,7 +62,7 @@ Each entry under `packages:` specifies:
     retention_count: 10                 # Number of historical releases to retain
     auto_publish: true                  # Eligible for CI automated publication
   metadata:
-    latest_version: "0.24.6"            # Current latest package version
+    latest_version: "0.25.8"            # Current latest package version
     section: "admin"                    # Debian archive section
     priority: "optional"                # Debian package priority
     maintainer: "M3tal-Creates <jakej985@gmail.com>"
@@ -110,7 +110,7 @@ Each entry under `packages:` specifies:
 
 | Package ID | Debian Name | Type | Status | Latest Version | Supported Arch | Source Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `m3tal` | `m3tal` | `service` | `published` | `0.24.6` | `amd64` | `jakej985-rgb/m3tal-apt-key` |
+| `m3tal` | `m3tal` | `service` | `published` | `0.25.8` | `amd64` | `jakej985-rgb/m3tal-apt-key` |
 | `m3tal-plugin-compose` | `m3tal-plugin-compose` | `library` | `published` | `0.6.0` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-docker-monitor` | `m3tal-plugin-docker-monitor` | `library` | `published` | `0.8.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-mesh` | `m3tal-plugin-mesh` | `library` | `published` | `0.5.0` | `amd64` | `jakej985-rgb/m3tal-plugins` |
