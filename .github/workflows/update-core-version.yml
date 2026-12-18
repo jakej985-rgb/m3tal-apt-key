@@ -1,0 +1,109 @@
+name: Update stale m3tal-core version references
+
+on:
+  push:
+    branches:
+      - docs/update-m3tal-core-version
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: contains(github.event.head_commit.message, 'update stale m3tal-core references')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/update-m3tal-core-version
+
+      - name: Apply edits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def replace_all(path, old, new, expected):
+              p = Path(path)
+              s = p.read_text(encoding="utf-8")
+              got = s.count(old)
+              assert got == expected, f"{path}: expected {expected} of {old!r}, found {got}"
+              p.write_text(s.replace(old, new), encoding="utf-8")
+              print(f"  {path}: replaced {got} x {old} -> {new}")
+
+          # Docs: replace all old current-version references and examples.
+          for path, expected in [
+              ("docs/central-keyring-architecture.md", 1),
+              ("docs/ecosystem-distribution.md", 5),
+              ("docs/maintenance-guide.md", 3),
+              ("docs/package-registry.md", 2),
+              ("docs/universal-bootstrap.md", 2),
+              ("docs/user-setup-guide.md", 3),
+          ]:
+              replace_all(path, "0.24.6", "0.25.8", expected)
+
+          # Retention policy doc: only the current-candidate claims; keep pins and snapshot example.
+          replace_all(
+              "docs/package-retention-policy.md",
+              "the current candidate is `0.24.6`",
+              "the current candidate is `0.25.8`",
+              1,
+          )
+          replace_all(
+              "docs/package-retention-policy.md",
+              "currently `0.24.6` for `m3tal`",
+              "currently `0.25.8` for `m3tal`",
+              1,
+          )
+
+          # Verification scripts: current candidate expectations.
+          for path, expected in [
+              ("scripts/test_bootstrap.py", 2),
+              ("scripts/test_e2e_validation.py", 1),
+              ("scripts/verify_baseline.py", 7),
+              ("scripts/verify_trust.py", 2),
+          ]:
+              replace_all(path, "0.24.6", "0.25.8", expected)
+
+          print("edits applied")
+          PY
+
+      - name: Validate edits
+        run: |
+          set -euo pipefail
+          python3 -m py_compile \
+            scripts/test_bootstrap.py \
+            scripts/test_e2e_validation.py \
+            scripts/verify_baseline.py \
+            scripts/verify_trust.py
+          python3 - <<'PY'
+          import subprocess
+          res = subprocess.run(
+              ["grep", "-rn", "0.24.6", "docs", "scripts", "config", "registry"],
+              capture_output=True, text=True,
+          )
+          lines = [line for line in res.stdout.splitlines() if line]
+          allowed = (
+              "config/retention-policy.json:",
+              "docs/package-retention-policy.md:",
+              "scripts/manage_retention.py:",
+          )
+          bad = [line for line in lines if not line.startswith(allowed)]
+          assert not bad, "unexpected 0.24.6 references left: " + "\n".join(bad)
+          print("remaining 0.24.6 references are historical pins or snapshot examples:")
+          for line in lines:
+              print("  " + line)
+          PY
+          git diff --stat
+          git status --short
+
+      - name: Commit and remove helper
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/update-core-version.yml
+          git add -A
+          git commit -q -m "docs: update stale m3tal-core references to 0.25.8"
+          git push origin HEAD:docs/update-m3tal-core-version
