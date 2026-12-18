@@ -15,7 +15,7 @@ The M3tal APT repository serves as the central Debian package distribution host 
 
 ### 1.1 Empirical Baseline Metrics
 - **Current Pool**: 65 `.deb` packages across six published packages (`m3tal` plus five `m3tal-plugin-*` packages), all `amd64`.
-- **Active Series**: `0.x` releases (`0.1.x` through `0.24.x` for `m3tal`; `0.2.x`–`0.8.x` for plugins).
+- **Active Series**: `0.x` releases (`0.1.x` through `0.25.x` for `m3tal`; `0.2.x`–`0.8.x` for plugins).
 - **Historical Note**: the retired `1.x` line previously contributed ~124 builds (~2.85 GB working tree, ~5.8 GB total footprint) before pruning; the lessons below remain the governing rationale.
 
 ### 1.2 The Indefinite Growth Hazard
