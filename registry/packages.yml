@@ -223,34 +223,6 @@ packages:
   dependencies:
     runtime:
     - m3tal
-- id: m3tal-godash
-  name: m3tal-godash
-  source_repo: jakej985-rgb/m3tal-godash
-  type: service
-  status: planned
-  supported_architectures:
-  - amd64
-  publication:
-    component: main
-    distribution: stable
-    pool_path: pool/main/m3tal-godash
-    retention_count: 5
-    auto_publish: true
-  metadata:
-    latest_version: 0.1.0
-    section: utils
-    priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/M3tal-Hub/apps/m3tal-godash.html
-    description: 'High-performance Go dashboard service for system telemetry and node
-      monitoring
-
-      Delivers lightweight system metrics, status probes, and process management.
-
-      '
-  dependencies:
-    runtime:
-    - libc6 (>= 2.31)
 - id: m3tal-stack
   name: m3tal-stack
   source_repo: jakej985-rgb/m3tal-stack
