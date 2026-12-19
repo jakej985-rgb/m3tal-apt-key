@@ -166,9 +166,9 @@ Expected output:
 ```text
 m3tal:
   Installed: (none)
-  Candidate: 0.24.6
+  Candidate: 0.25.8
   Version table:
-     0.24.6 500
+     0.25.8 500
         500 https://jakej985-rgb.github.io/m3tal-apt-key stable/main amd64 Packages
 ```
 
