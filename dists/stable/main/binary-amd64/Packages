@@ -1783,11 +1783,11 @@ Section: utils
 Maintainer: M3tal Community <maintainers@m3tal.io>
 Depends: m3tal (>= 0.3.0)
 Filename: pool/main/m3tal-plugin-ops-console/m3tal-plugin-ops-console_0.1.2_amd64.deb
-Size: 3208408
-MD5sum: 96a9ba221ea21b7f2f8d97b0a3f1f0e3
-SHA1: 72ff03afd4dcccf8ba9e5c5339464d03bce8e0ea
-SHA256: 05d0ac5c82ea50796a198c1b488e211b60b05e3707952ef4575cd5a4c9790203
-SHA512: f07c4e7e1d97b2369e4f6f25ce265f49a2d849f78c029a9b67db7841104f71b2a44df48e35f57cc2ea91983d7ffaaeba4cc840df4f20a0b3b556c1fcf5358fef
+Size: 3208280
+MD5sum: 4b8b89885599879b443a48e6683fe14d
+SHA1: 8e5e78f25702b7935e5cb7e11733b3bf6d64eca0
+SHA256: 9d625a3a1ee31801bddf9270e68efae2dbc67a7bf494bd7934282800ace289f4
+SHA512: 0e7f448b711f8334e970a8562c05d79c8ca9bff07369c7d8ff62d3a89869f431ffb154641841ba27cf2bbec2a99acec007c4614df53bc81b2b086a9424e7118a
 Description: M3TAL official plugin for m3tal-ops-console
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
