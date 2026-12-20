@@ -5,35 +5,35 @@ Origin: M3TAL
 Label: M3TAL
 Suite: stable
 Codename: stable
-Date: Sun, 20 Dec 2026 23:37:30 +0000
+Date: Sun, 20 Dec 2026 23:55:34 +0000
 Architectures: amd64
 Components: main
 Description: M3TAL Central Ecosystem APT Repository
 MD5Sum:
- 0bedd59aec628ea29b18d096586626b3            93654 main/binary-amd64/Packages
- 2b98bad9085740bee9694319282e194d            24861 main/binary-amd64/Packages.gz
+ 9c6283753295d454a71a92d75e82a81f            94349 main/binary-amd64/Packages
+ 5880dc07b955a85380d905b7c7d0cce5            25043 main/binary-amd64/Packages.gz
 SHA1:
- 3465b281e1d49d623ebd428f05dcf9e25e45fb18            93654 main/binary-amd64/Packages
- 977a0ffbd0491dc49375a09bcce6f88bc3e9683f            24861 main/binary-amd64/Packages.gz
+ fb4c4013d42336eadd9afb5d1e5c87282728c0b2            94349 main/binary-amd64/Packages
+ 3e9a47c278583f702e3f3118a65a109f19e17f57            25043 main/binary-amd64/Packages.gz
 SHA256:
- f1f3e510d7cfa1062eda44ec8499e03e4681e8ae811cd5cf03ede9f1093d3eea            93654 main/binary-amd64/Packages
- e432b5f80d2f520db6efca67e27121822725f17cfa92060716b8898e0600f2de            24861 main/binary-amd64/Packages.gz
+ 426fc02698eb473f620d5893665421ef520d0a1b79cf2cac2f5cee6bf008be92            94349 main/binary-amd64/Packages
+ 9f0d19151e1b816959debc52a1098c18a66d34ae311dd3249cef4cb9f2cb8869            25043 main/binary-amd64/Packages.gz
 SHA512:
- d99d8e0d90ddde39a33d32a5a36623eb5de0bd6326b752ba19c17451e54882097f062fba214d45c16bfd961f342c5db6d8c721d8792f440aae482914239e49fd            93654 main/binary-amd64/Packages
- 1f7d3745695dfacbc01dad7a7a1ab52b4da7f3a98780ef3de9974e68efeb876dfc8ce7e4fc0e846948aaf088b760f82e7fa86d7e02ab4750f2f85827d3d9e55d            24861 main/binary-amd64/Packages.gz
+ 9a585eb8ce5909877614938009a53ff60a6572798f224b6dc7a0cc7694f5b82900a24bb8ff0b48a26a673a7b4711557467a1541f265179a31ff2f7a0bae91f97            94349 main/binary-amd64/Packages
+ 97a02ac1cf56e543ecc5505361ac94921d64ab040325ad3905b15557ceac79631a4e834d211d3fc48961f1a261737ffe5f75b32f872fdb03b7da36467cf020dd            25043 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEX4T+UKQBEcmBQQ4Rd1rRRzvyUQIFAmsoZroACgkQd1rRRzvy
-UQIXvBAAyulHaJaQUHPMuUfAVXtz8r07QmFdd9O81DcNzVkStz7f+IjyNMg1sWlc
-8p3wdAQZaxWyYPmQ0M0IStm5QVAlEA1GasjTgDyf20Oa5DgdmEYDIupoWyTSvWqy
-X9n2zpNoPSIq9KeLFXDoVMly2MIbp5hQ5HtJAfkgbRT68M76+h9LgqQZa4aJQS2V
-UJwL+/3+l9yOsxsp7zd2fT0RSBkT/exMI07suOofCcC3Fq5xUxcuA6N3b4O1z1fn
-8ppau0JKnDHaV0tBVvT75XBCBzlduO6Im8uKAOPTTxrIrNUJ8rvtT11IJx5c05mA
-fdG+6emCLWXHvcWthZ+DqL9Mdn63qZ+lmbSQ95P8wLbGk/xTbNA7Xv9hnvmYbG6U
-G9IjYK/GcecGET21RjFKvF3sIg/qkfNsQ2G3MMJvBMNAl8E8vXDPCfF50bfU2BXB
-LQpUImwmTJyYHhjLQAOrR+l6bn+Ap4cERO+dim09JoFPlNfDmklG3J6R9kzSkL5x
-kNtknNeoBJ4gOAMg9d+o9CDn3WTAYVaWv1kUQUQHj96UzDSDtpuKa8Sw5ayFOLJa
-Kg4ORUoi+w5/pm2NICE6sadcz2INnczRUGN1uyXhBRZNnDNd/OYMjYmhQ90TFddK
-2utIPcZ9ZOVqTaCIXtmIWd+wqQEzGcaoKnh8PUZC0OGB2L7FdvA=
-=Pmd6
+iQIzBAEBCgAdFiEEX4T+UKQBEcmBQQ4Rd1rRRzvyUQIFAmsoavYACgkQd1rRRzvy
+UQJsWg//b2yOd+ye9VR/WQjnrWmSBkSucnr7QYUplyBdXQnVlsevxcQKDXOvoH6d
+3enj61jebqWt9dW7Xxv20KC5PVAN8vMAXhseQ4RHhoc/enCOMlsaShTtc7LzkHD1
+FLF3S1ExvUBAnciRccabWOg6FBaGnY2x+NcQyMX9VpzTiG0OSFcuCOZ6ax1+iIJl
+uGiM32bPsiRIcAKoejsovk8qqGBlMORCW5O0oLlPwKxnHVJa/x7pOmdy73tpCNQe
+0jtYm3Apd6FhWG1OmkjjKcOfh831bg5U7J+Oz7j4Lcd6sW9//pI0xjbf9Gb+TnNY
+e1QkpvRHk9RKBaPPC6El4JLc1uVvqZxjSMAvUoiT3MpicWsO4HOPq26Jr9MhKr6t
+yk+NraCKB/lJUVz287aEnKqb7AoRQenLfoLdflHC+MO9LnP7YqCbAA5C5WIlOZMp
+z7TG0bzJYUqtCd2SG0emC8npzHqgOpsK5ze74QW8c274DfQswUzequEegMUkEwMb
+xIcHXohVvk0IbR3zcUbDbTrnPdnf1CkeS6vtDaSZKpve1em29+Qg90B5VVMQm9Gr
+dV94cTU1e845PNFMmIlr7nFH2kg39PKdNo9L/iunYEfbkWdW2Gx6uxGWj2tLuXcC
+KWFDZY4TqXCLVPPbh7OMyS53bcUNU3NFuJGBdmoKVPt9icrBPUc=
+=7b0V
 -----END PGP SIGNATURE-----
