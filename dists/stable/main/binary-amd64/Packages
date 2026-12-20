@@ -1775,6 +1775,22 @@ SHA512: 84c18d530e828796cfb5bedc9be13aaf79bd55a9ec6da3869871c5e60b5791d1b28ad031
 Description: M3TAL official plugin for m3tal-ops-console
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-ops-console
+Architecture: amd64
+Version: 0.1.2
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0)
+Filename: pool/main/m3tal-plugin-ops-console/m3tal-plugin-ops-console_0.1.2_amd64.deb
+Size: 3208408
+MD5sum: 96a9ba221ea21b7f2f8d97b0a3f1f0e3
+SHA1: 72ff03afd4dcccf8ba9e5c5339464d03bce8e0ea
+SHA256: 05d0ac5c82ea50796a198c1b488e211b60b05e3707952ef4575cd5a4c9790203
+SHA512: f07c4e7e1d97b2369e4f6f25ce265f49a2d849f78c029a9b67db7841104f71b2a44df48e35f57cc2ea91983d7ffaaeba4cc840df4f20a0b3b556c1fcf5358fef
+Description: M3TAL official plugin for m3tal-ops-console
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-samba-nfs
 Architecture: amd64
 Version: 0.1.1
