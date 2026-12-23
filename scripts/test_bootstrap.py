@@ -16,6 +16,12 @@ import shutil
 import tempfile
 import subprocess
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from deb_version import latest_package_in_index
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INSTALL_SCRIPT = os.path.join(REPO_ROOT, "install.sh")
 PUBLIC_KEY = os.path.join(REPO_ROOT, "public.key")
@@ -123,19 +129,24 @@ def test_debian_container_bootstrap():
         print("    [SKIP] Docker not available.")
         return
 
+    expected_candidate, _ = latest_package_in_index(
+        os.path.join(REPO_ROOT, "dists", "stable", "main", "binary-amd64", "Packages"),
+        "m3tal",
+    )
+
     test_cmd = (
         f"docker run --rm "
         f"-v '{REPO_ROOT}':/repo:ro "
         f"dart:stable bash -c '"
         f"set -e\n"
         f"/repo/install.sh --key-url /repo/public.key --repo-url file:///repo\n"
-        f"apt-cache policy m3tal | grep -q \"Candidate: 0.29.0\"\n"
+        f"apt-cache policy m3tal | grep -q \"Candidate: {expected_candidate}\"\n"
         f"apt-get install -d -y m3tal > /dev/null\n"
         f"echo \"Container bootstrap and package fetch succeeded.\"\n"
         f"'"
     )
     res = run(test_cmd)
-    assert "Candidate: 0.29.0" in res.stdout or "succeeded" in res.stdout, "Docker bootstrap verification failed"
+    assert f"Candidate: {expected_candidate}" in res.stdout or "succeeded" in res.stdout, "Docker bootstrap verification failed"
     print("    [OK] Clean Debian container completed bootstrap and downloaded package.")
 
 def test_piped_execution_and_repo_url():
