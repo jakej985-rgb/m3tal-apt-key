@@ -45,6 +45,15 @@ if not os.path.isdir(M3TAL_APT_KEY_ROOT):
     M3TAL_APT_KEY_ROOT = os.path.abspath(os.path.join(CWD, ".."))
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
+
+
+def get_expected_candidate(repo_dir):
+    """Return the latest m3tal version from the repository Packages index."""
+    packages_index = os.path.join(repo_dir, "dists", "stable", "main", "binary-amd64", "Packages")
+    return latest_package_in_index(packages_index, "m3tal")[0]
+
+
+EXPECTED_CANDIDATE = get_expected_candidate(M3TAL_APT_KEY_ROOT)
 TEST_CONTAINER_IMAGE = "dart:stable"  # Clean Debian 13 (trixie) amd64 image
 
 class SilentHTTPHandler(http.server.SimpleHTTPRequestHandler):
@@ -82,10 +91,7 @@ class E2EValidator:
         print("  Starting Phase 16 End-to-End Validation Suite")
         print("=======================================================")
 
-        expected_candidate, _ = latest_package_in_index(
-            os.path.join(self.repo_dir, "dists", "stable", "main", "binary-amd64", "Packages"),
-            "m3tal",
-        )
+        expected_candidate = get_expected_candidate(self.repo_dir)
 
         # Container script executing all lifecycle operations
         container_script = f"""
