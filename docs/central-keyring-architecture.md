@@ -136,7 +136,7 @@ The package pool uses structured paths per package identity:
 pool/
 └── main/
     ├── m3tal/
-    │   └── m3tal_0.25.8_amd64.deb
+    │   └── m3tal_0.29.0_amd64.deb
     ├── monster-lab/
     │   └── monster-lab_0.1.4_amd64.deb
     └── <other-apps>/
