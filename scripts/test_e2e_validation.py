@@ -40,7 +40,7 @@ if not os.path.isdir(M3TAL_APT_KEY_ROOT):
     M3TAL_APT_KEY_ROOT = os.path.abspath(os.path.join(CWD, ".."))
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
-EXPECTED_CANDIDATE = "0.25.8"
+EXPECTED_CANDIDATE = "0.29.0"
 TEST_CONTAINER_IMAGE = "dart:stable"  # Clean Debian 13 (trixie) amd64 image
 
 class SilentHTTPHandler(http.server.SimpleHTTPRequestHandler):
