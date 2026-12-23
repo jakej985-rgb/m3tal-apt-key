@@ -11,6 +11,12 @@ import shutil
 import tempfile
 import subprocess
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from deb_version import latest_package_in_index
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYRING_ROOT_GPG = os.path.join(REPO_ROOT, "m3tal-archive-keyring.gpg")
 KEYRING_DIR_GPG = os.path.join(REPO_ROOT, "keyrings", "m3tal-archive-keyring.gpg")
@@ -18,6 +24,7 @@ KEYRING_DIR_ASC = os.path.join(REPO_ROOT, "keyrings", "m3tal-archive-keyring.asc
 PUBLIC_KEY_PATH = os.path.join(REPO_ROOT, "public.key")
 KEY_GPG_PATH = os.path.join(REPO_ROOT, "KEY.gpg")
 DIST_DIR = os.path.join(REPO_ROOT, "dists", "stable")
+PACKAGES_INDEX = os.path.join(DIST_DIR, "main", "binary-amd64", "Packages")
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
 EXPECTED_KEY_ID = "775AD1473BF25102"
@@ -182,6 +189,8 @@ def verify_docker_trust_resolution():
         print("    [SKIP] Docker not found; skipping containerized APT verification.")
         return
 
+    expected_candidate, _ = latest_package_in_index(PACKAGES_INDEX, "m3tal")
+
     # Test both modern deb822 style and traditional style in debian:bookworm-slim
     test_script = r"""
 set -e
@@ -202,7 +211,7 @@ EOF
 
 apt-get update > /dev/null
 CANDIDATE=$(apt-cache policy m3tal | grep "Candidate:" | awk '{print $2}')
-test "$CANDIDATE" = "0.29.0"
+test "$CANDIDATE" = "$EXPECTED_CANDIDATE"
 echo "DEB822 candidate verified: $CANDIDATE"
 
 # Test 2: Traditional one-line sources style
@@ -212,7 +221,7 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/m3tal-archive-keyring.gpg] fil
 
 apt-get update > /dev/null
 CANDIDATE2=$(apt-cache policy m3tal | grep "Candidate:" | awk '{print $2}')
-test "$CANDIDATE2" = "0.29.0"
+test "$CANDIDATE2" = "$EXPECTED_CANDIDATE"
 echo "One-line candidate verified: $CANDIDATE2"
 
 echo "APT trust verification succeeded cleanly!"
@@ -220,6 +229,7 @@ echo "APT trust verification succeeded cleanly!"
 
     cmd = [
         "docker", "run", "--rm",
+        "-e", f"EXPECTED_CANDIDATE={expected_candidate}",
         "-v", f"{REPO_ROOT}:/repo:ro",
         "debian:bookworm-slim",
         "bash", "-c", test_script

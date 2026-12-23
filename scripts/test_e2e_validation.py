@@ -34,13 +34,17 @@ from pathlib import Path
 
 # Paths
 CWD = os.path.dirname(os.path.abspath(__file__))
+if CWD not in sys.path:
+    sys.path.insert(0, CWD)
+
+from deb_version import latest_package_in_index
+
 M3TAL_APT_KEY_ROOT = "/home/m3tal/apps/m3tal-apt-key"
 if not os.path.isdir(M3TAL_APT_KEY_ROOT):
     # Fallback to relative path if cloned elsewhere
     M3TAL_APT_KEY_ROOT = os.path.abspath(os.path.join(CWD, ".."))
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
-EXPECTED_CANDIDATE = "0.29.0"
 TEST_CONTAINER_IMAGE = "dart:stable"  # Clean Debian 13 (trixie) amd64 image
 
 class SilentHTTPHandler(http.server.SimpleHTTPRequestHandler):
@@ -77,6 +81,11 @@ class E2EValidator:
         print("\n=======================================================")
         print("  Starting Phase 16 End-to-End Validation Suite")
         print("=======================================================")
+
+        expected_candidate, _ = latest_package_in_index(
+            os.path.join(self.repo_dir, "dists", "stable", "main", "binary-amd64", "Packages"),
+            "m3tal",
+        )
 
         # Container script executing all lifecycle operations
         container_script = f"""
@@ -119,8 +128,8 @@ echo "=== Step 5: Search for M3tal packages ==="
 apt-cache search m3tal | grep -i "m3tal"
 POLICY=$(apt-cache policy m3tal)
 echo "$POLICY"
-echo "$POLICY" | grep -q "Candidate: {EXPECTED_CANDIDATE}"
-echo "[PASS] APT policy confirms candidate {EXPECTED_CANDIDATE}."
+echo "$POLICY" | grep -q "Candidate: {expected_candidate}"
+echo "[PASS] APT policy confirms candidate {expected_candidate}."
 
 echo "=== Step 6: Install m3tal ==="
 apt-get install -y m3tal
@@ -144,11 +153,11 @@ echo "=== Step 8: Upgrade packages ==="
 apt-get --only-upgrade -y install m3tal
 UPGRADED_VER=$(dpkg-query -W -f='${{Version}}' m3tal)
 echo "Current Version after upgrade: $UPGRADED_VER"
-if [ "$UPGRADED_VER" != "{EXPECTED_CANDIDATE}" ]; then
-    echo "ERROR: Expected upgraded version {EXPECTED_CANDIDATE}, got $UPGRADED_VER" >&2
+if [ "$UPGRADED_VER" != "{expected_candidate}" ]; then
+    echo "ERROR: Expected upgraded version {expected_candidate}, got $UPGRADED_VER" >&2
     exit 1
 fi
-echo "[PASS] Package upgraded smoothly back to latest candidate {EXPECTED_CANDIDATE}."
+echo "[PASS] Package upgraded smoothly back to latest candidate {expected_candidate}."
 
 echo "=== Step 9: Remove application ==="
 apt-get remove -y m3tal

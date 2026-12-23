@@ -9,7 +9,7 @@ prerelease (~ ordering), and epoch management.
 import sys
 import re
 import argparse
-from typing import Optional, Tuple, NamedTuple
+from typing import Dict, Optional, Tuple, NamedTuple
 
 
 class DebianVersion(NamedTuple):
@@ -222,6 +222,47 @@ def compare_debian_versions(v1: str, v2: str) -> int:
     # 3. Compare debian_revision
     cmp_rev = _compare_version_part(dv1.debian_revision, dv2.debian_revision)
     return cmp_rev
+
+
+def latest_package_in_index(packages_path: str, package_name: str = "m3tal") -> Tuple[str, str]:
+    """
+    Return (version, filename) of the highest Debian version of package_name
+    listed in an APT Packages index.
+    """
+    latest_version: Optional[str] = None
+    latest_filename = ""
+    entry: Dict[str, str] = {}
+
+    def consider(current: Dict[str, str]) -> None:
+        nonlocal latest_version, latest_filename
+        if current.get("Package") != package_name:
+            return
+        version = current.get("Version")
+        if not version:
+            return
+        if latest_version is None or compare_debian_versions(version, latest_version) > 0:
+            latest_version = version
+            latest_filename = current.get("Filename", "")
+
+    with open(packages_path, "r", encoding="utf-8") as f:
+        for line in f:
+            text = line.rstrip("\r\n")
+            if not text.strip():
+                if entry:
+                    consider(entry)
+                    entry = {}
+                continue
+            if text.startswith((" ", "\t")):
+                continue
+            if ":" in text:
+                key, value = text.split(":", 1)
+                entry[key.strip()] = value.strip()
+    if entry:
+        consider(entry)
+
+    if latest_version is None:
+        raise ValueError(f"Package '{package_name}' not found in Packages index: {packages_path}")
+    return latest_version, latest_filename
 
 
 # SemVer 2.0.0 Regex:
