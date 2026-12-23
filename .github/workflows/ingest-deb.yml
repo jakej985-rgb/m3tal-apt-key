@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       package_id:
-        description: "Package identifier (e.g. monster-lab, m3tal-godash)"
+        description: "Package identifier (e.g. monster-lab)"
         required: true
         type: string
       version:
