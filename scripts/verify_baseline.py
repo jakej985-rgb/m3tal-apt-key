@@ -22,11 +22,11 @@ REPO_ROOT = TARGET_DIR
 DIST_DIR = os.path.join(REPO_ROOT, "dists", "stable")
 MAIN_BIN_DIR = os.path.join(DIST_DIR, "main", "binary-amd64")
 POOL_DIR = os.path.join(REPO_ROOT, "pool", "main")
-LATEST_DEB = os.path.join(POOL_DIR, "m3tal", "m3tal_0.25.8_amd64.deb")
+LATEST_DEB = os.path.join(POOL_DIR, "m3tal", "m3tal_0.29.0_amd64.deb")
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
 EXPECTED_PACKAGE_COUNT = 65
-EXPECTED_CANDIDATE = "0.25.8"
+EXPECTED_CANDIDATE = "0.29.0"
 
 def compute_hashes(file_path):
     md5 = hashlib.md5()
@@ -255,7 +255,7 @@ def verify_multi_distro_apt():
                 f"rm -f /etc/apt/sources.list.d/* /etc/apt/sources.list\n"
                 f"echo \"deb [signed-by=/repo/public.key] file:///repo stable main\" > /etc/apt/sources.list.d/m3tal.list\n"
                 f"apt-get update > /dev/null\n"
-                f"apt-cache policy m3tal | grep -q \"Candidate: 0.25.8\"\n"
+                f"apt-cache policy m3tal | grep -q \"Candidate: 0.29.0\"\n"
                 f"'"
             )
             res = subprocess.run(cmd_armored, shell=True, capture_output=True, text=True)
@@ -271,13 +271,13 @@ def verify_multi_distro_apt():
                 f"rm -f /etc/apt/sources.list.d/* /etc/apt/sources.list\n"
                 f"echo \"deb [signed-by=/usr/share/keyrings/m3tal-archive-keyring.gpg] file:///repo stable main\" > /etc/apt/sources.list.d/m3tal.list\n"
                 f"apt-get update > /dev/null\n"
-                f"apt-cache policy m3tal | grep -q \"Candidate: 0.25.8\"\n"
+                f"apt-cache policy m3tal | grep -q \"Candidate: 0.29.0\"\n"
                 f"'"
             )
             res = subprocess.run(cmd_dearmored, shell=True, capture_output=True, text=True)
             assert res.returncode == 0, f"Failed APT policy test on {label} using dearmored keyring: {res.stderr}"
 
-            print(f"    [OK] {label}: Verified APT update and Candidate 0.25.8 resolution.")
+            print(f"    [OK] {label}: Verified APT update and Candidate 0.29.0 resolution.")
 
         # 5c: Verify KEY.gpg ASCII-armor extension defect on Debian 12 / Ubuntu 24.04
         cmd_key_gpg_fail = (
@@ -310,7 +310,7 @@ def verify_package_postinst_and_dependencies():
     cmd_fail_no_docker = (
         f"docker run --rm "
         f"-v '{REPO_ROOT}':/repo:ro "
-        f"debian:bookworm-slim bash -c 'dpkg -i /repo/pool/main/m3tal/m3tal_0.25.8_amd64.deb'"
+        f"debian:bookworm-slim bash -c 'dpkg -i /repo/pool/main/m3tal/m3tal_0.29.0_amd64.deb'"
     )
     res = subprocess.run(cmd_fail_no_docker, shell=True, capture_output=True, text=True)
     assert res.returncode != 0 and "invalid group: 'root:docker'" in res.stderr, (
@@ -322,7 +322,7 @@ def verify_package_postinst_and_dependencies():
     cmd_pass_docker = (
         f"docker run --rm "
         f"-v '{REPO_ROOT}':/repo:ro "
-        f"debian:bookworm-slim bash -c 'groupadd -r docker && dpkg -i /repo/pool/main/m3tal/m3tal_0.25.8_amd64.deb'"
+        f"debian:bookworm-slim bash -c 'groupadd -r docker && dpkg -i /repo/pool/main/m3tal/m3tal_0.29.0_amd64.deb'"
     )
     res = subprocess.run(cmd_pass_docker, shell=True, capture_output=True, text=True)
     assert res.returncode == 0, f"Expected dpkg -i to succeed when docker group exists, failed: {res.stderr}"
