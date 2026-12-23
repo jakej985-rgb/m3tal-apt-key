@@ -54,7 +54,7 @@ m3tal-apt-key/
 └── install.sh                     # client bootstrap
 ```
 
-Package filenames use underscores: `<name>_<version>_amd64.deb` (e.g. `m3tal_0.25.8_amd64.deb`) — **not** `v`-prefixed names.
+Package filenames use underscores: `<name>_<version>_amd64.deb` (e.g. `m3tal_0.29.0_amd64.deb`) — **not** `v`-prefixed names.
 
 ---
 
@@ -68,8 +68,8 @@ Package publication is automated; maintainers do **not** hand-run `dpkg-scanpack
    ```json
    {
      "package_id": "m3tal",
-     "version": "0.25.8",
-     "deb_url": "https://github.com/<owner>/<repo>/releases/download/v0.25.8/<package>_0.25.8_amd64.deb",
+     "version": "0.29.0",
+     "deb_url": "https://github.com/<owner>/<repo>/releases/download/v0.29.0/<package>_0.29.0_amd64.deb",
      "sha256": "<64-char hex digest of the .deb asset>"
    }
    ```
@@ -143,7 +143,7 @@ This repo does not build application binaries and does not supervise installed s
 
 | Package | Latest | Status | Source Repo | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `m3tal` | `0.25.8` | published | `jakej985-rgb/m3tal-apt-key` | Core platform: `m3tal-api` binary + service |
+| `m3tal` | `0.29.0` | published | `jakej985-rgb/m3tal-apt-key` | Core platform: `m3tal-api` binary + service |
 | `m3tal-plugin-compose` | `0.6.0` | published | `jakej985-rgb/m3tal-plugins` | Compose orchestration plugin |
 | `m3tal-plugin-docker-monitor` | `0.8.1` | published | `jakej985-rgb/m3tal-plugins` | Docker monitoring plugin |
 | `m3tal-plugin-mesh` | `0.5.0` | published | `jakej985-rgb/m3tal-plugins` | Mesh networking base plugin |
