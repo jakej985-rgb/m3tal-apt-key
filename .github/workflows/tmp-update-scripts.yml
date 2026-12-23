@@ -1,0 +1,33 @@
+name: tmp-update-scripts
+on:
+  push:
+    branches:
+      - fix/scripts-update-m3tal-029
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update scripts and remove helper
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          for name in ["verify_trust.py", "verify_baseline.py", "test_e2e_validation.py", "test_bootstrap.py"]:
+              p = pathlib.Path("scripts") / name
+              s = p.read_text()
+              assert "0.25.8" in s, name
+              p.write_text(s.replace("0.25.8", "0.29.0"))
+          PY
+          for f in scripts/verify_trust.py scripts/verify_baseline.py scripts/test_e2e_validation.py scripts/test_bootstrap.py; do
+            python3 -m py_compile "$f"
+          done
+          ! grep -rn "0\.25\.8" scripts/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/verify_trust.py scripts/verify_baseline.py scripts/test_e2e_validation.py scripts/test_bootstrap.py
+          git rm .github/workflows/tmp-update-scripts.yml
+          git commit -m "fix(scripts): update m3tal candidate version to 0.29.0"
+          git push origin HEAD:fix/scripts-update-m3tal-029
