@@ -162,6 +162,223 @@ packages:
   dependencies:
     runtime:
     - m3tal-plugin-mesh
+- id: m3tal-plugin-assistant
+  name: m3tal-plugin-assistant
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-assistant
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.2
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-assistant
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-bench
+  name: m3tal-plugin-bench
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-bench
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.2
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-bench
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-hba-monitor
+  name: m3tal-plugin-hba-monitor
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-hba-monitor
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.16.1
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-hba-monitor
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+    - smartmontools
+- id: m3tal-plugin-ops-console
+  name: m3tal-plugin-ops-console
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-ops-console
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.1.3
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-ops-console
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-samba-nfs
+  name: m3tal-plugin-samba-nfs
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-samba-nfs
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.1
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-samba-nfs
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-smart
+  name: m3tal-plugin-smart
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-smart
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.2
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-smart
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-traefik
+  name: m3tal-plugin-traefik
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-traefik
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.2
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-traefik
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
+- id: m3tal-plugin-vpn
+  name: m3tal-plugin-vpn
+  source_repo: jakej985-rgb/m3tal-plugins
+  type: library
+  status: published
+  supported_architectures:
+  - amd64
+  publication:
+    component: main
+    distribution: stable
+    pool_path: pool/main/m3tal-plugin-vpn
+    retention_count: 5
+    auto_publish: true
+  metadata:
+    latest_version: 0.2.2
+    section: utils
+    priority: optional
+    maintainer: M3tal-Creates <jakej985@gmail.com>
+    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    description: 'M3TAL official plugin for m3tal-vpn
+
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
+      '
+  dependencies:
+    runtime:
+    - m3tal
 - id: m3tal-core
   name: m3tal-core
   source_repo: jakej985-rgb/m3tal-core
