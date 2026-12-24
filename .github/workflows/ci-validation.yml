@@ -43,6 +43,9 @@ jobs:
       - name: Test Ingestion Pipeline Regression Suite
         run: python3 scripts/test_ingestion_pipeline.py
 
+      - name: Test Publish Drift Checks
+        run: python3 scripts/test_publish_drift.py
+
       - name: Run Repository Integrity Validation
         run: |
           python3 scripts/validate_repository.py --strict --github-actions --skip-container-test --json validation-report.json
