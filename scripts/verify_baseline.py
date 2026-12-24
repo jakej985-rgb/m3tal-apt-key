@@ -31,7 +31,6 @@ POOL_DIR = os.path.join(REPO_ROOT, "pool", "main")
 PACKAGES_INDEX = os.path.join(MAIN_BIN_DIR, "Packages")
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
-EXPECTED_PACKAGE_COUNT = 65
 
 
 def get_latest_m3tal_package():
@@ -197,7 +196,8 @@ def parse_packages_file():
 def verify_pool_and_packages():
     print("--> 4. Verifying package pool and Packages index consistency...")
     packages = parse_packages_file()
-    assert len(packages) == EXPECTED_PACKAGE_COUNT, f"Expected {EXPECTED_PACKAGE_COUNT} packages, found {len(packages)}"
+    assert packages, "Packages index contains no package entries"
+    expected_count = len(packages)
 
     # Structured pool: pool/main/<package>/<package>_<version>_amd64.deb
     pool_files = []
@@ -207,8 +207,16 @@ def verify_pool_and_packages():
             pool_files.extend(
                 os.path.join(entry, f) for f in os.listdir(subdir) if f.endswith(".deb")
             )
-    assert len(pool_files) == EXPECTED_PACKAGE_COUNT, f"Expected {EXPECTED_PACKAGE_COUNT} pool files, found {len(pool_files)}"
+    assert len(pool_files) == expected_count, (
+        f"Packages index lists {expected_count} packages, found {len(pool_files)} pool files"
+    )
     pool_file_set = {f"pool/main/{p}" for p in pool_files}
+    index_file_set = {pkg.get("Filename", "") for pkg in packages}
+    assert index_file_set == pool_file_set, (
+        "Packages index and pool/main contents differ: "
+        f"index-only={sorted(index_file_set - pool_file_set)}, "
+        f"pool-only={sorted(pool_file_set - index_file_set)}"
+    )
 
     for pkg in packages:
         assert pkg.get("Architecture") == "amd64", f"Unexpected architecture {pkg.get('Architecture')}"
