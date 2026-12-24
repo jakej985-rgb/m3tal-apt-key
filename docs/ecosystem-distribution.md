@@ -54,7 +54,7 @@ m3tal-apt-key/
 └── install.sh                     # client bootstrap
 ```
 
-Package filenames use underscores: `<name>_<version>_amd64.deb` (e.g. `m3tal_0.29.0_amd64.deb`) — **not** `v`-prefixed names.
+Package filenames use underscores: `<name>_<version>_amd64.deb` (e.g. `m3tal_<version>_amd64.deb`) — **not** `v`-prefixed names.
 
 ---
 
@@ -68,8 +68,8 @@ Package publication is automated; maintainers do **not** hand-run `dpkg-scanpack
    ```json
    {
      "package_id": "m3tal",
-     "version": "0.29.0",
-     "deb_url": "https://github.com/<owner>/<repo>/releases/download/v0.29.0/<package>_0.29.0_amd64.deb",
+     "version": "<version>",
+     "deb_url": "https://github.com/<owner>/<repo>/releases/download/v<version>/<package>_<version>_amd64.deb",
      "sha256": "<64-char hex digest of the .deb asset>"
    }
    ```
@@ -143,15 +143,15 @@ This repo does not build application binaries and does not supervise installed s
 
 | Package | Latest | Status | Source Repo | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `m3tal` | `0.29.0` | published | `jakej985-rgb/m3tal-apt-key` | Core platform: `m3tal-api` binary + service |
-| `m3tal-plugin-compose` | `0.6.0` | published | `jakej985-rgb/m3tal-plugins` | Compose orchestration plugin |
-| `m3tal-plugin-docker-monitor` | `0.8.1` | published | `jakej985-rgb/m3tal-plugins` | Docker monitoring plugin |
-| `m3tal-plugin-mesh` | `0.5.0` | published | `jakej985-rgb/m3tal-plugins` | Mesh networking base plugin |
-| `m3tal-plugin-mesh-node` | `0.4.1` | published | `jakej985-rgb/m3tal-plugins` | Per-node mesh agent |
+| `m3tal` | `0.29.1` | published | `jakej985-rgb/m3tal-apt-key` | Core platform: `m3tal-api` binary + service |
+| `m3tal-plugin-compose` | `0.6.2` | published | `jakej985-rgb/m3tal-plugins` | Compose orchestration plugin |
+| `m3tal-plugin-docker-monitor` | `0.10.3` | published | `jakej985-rgb/m3tal-plugins` | Docker monitoring plugin |
+| `m3tal-plugin-mesh` | `0.8.2` | published | `jakej985-rgb/m3tal-plugins` | Mesh networking base plugin |
+| `m3tal-plugin-mesh-node` | `0.7.1` | published | `jakej985-rgb/m3tal-plugins` | Per-node mesh agent |
 | `m3tal-core` | `1.0.0` | planned | `jakej985-rgb/m3tal-core` | Ecosystem runtime/topology |
 | `m3tal-api` | `0.1.0` | planned | `jakej985-rgb/m3tal-api` | Standalone API daemon |
 | `m3tal-stack` | `0.1.0` | planned | `jakej985-rgb/m3tal-stack` | Stack lifecycle CLI |
-| `monster-lab` | `0.1.4` | planned | `jakej985-rgb/Monster-Lab` | STEM robotics studio |
+| `monster-lab` | `0.8.0` | published | `jakej985-rgb/Monster-Lab` | STEM robotics studio |
 | `red-music-locker` | `1.0.0` | planned | `jakej985-rgb/red-music-locker` | Audio locker daemon |
 | `shop-manager` | `0.0.1` | planned | `jakej985-rgb/shop-manager` | POS/inventory client |
 | `specs-n-parts` | `0.0.1` | planned | `jakej985-rgb/specs-n-parts` | Parts/spec tracker |
