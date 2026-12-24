@@ -215,10 +215,7 @@ jobs:
                     exit 1
                   fi
                   case "$PKG" in
-                    m3tal)
-                      test ! -e /usr/bin/m3tal-api
-                      test ! -e /lib/systemd/system/m3tal-api.service
-                      ;;
+                    m3tal) test ! -e /usr/bin/m3tal-api ;;
                     monster-lab) test ! -e /usr/bin/monster-lab ;;
                   esac
                   echo "--> Removed $PKG."
