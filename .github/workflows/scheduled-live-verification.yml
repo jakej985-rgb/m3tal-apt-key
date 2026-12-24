@@ -1,0 +1,35 @@
+name: Scheduled Live Repository Verification
+
+on:
+  schedule:
+    # Run daily at 04:00 UTC
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-live-repository:
+    name: Verify Live GitHub Pages Repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GnuPG
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gnupg
+
+      - name: Verify live repository matches checked-out commit
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts/verify_deployed_repository.py \
+            --base-url "https://jakej985-rgb.github.io/m3tal-apt-key"
