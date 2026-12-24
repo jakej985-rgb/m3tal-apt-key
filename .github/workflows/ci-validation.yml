@@ -179,7 +179,11 @@ jobs:
               echo "--> 2. Running apt-get update..."
               apt-get update -qq
 
-              echo "--> 3. Querying candidate versions and simulating package downloads..."
+              echo "--> 3. Installing and removing packages in the clean container..."
+              if getent group docker >/dev/null 2>&1; then
+                echo "ERROR: Clean image unexpectedly contains a docker group!" >&2
+                exit 1
+              fi
               for PKG in m3tal monster-lab; do
                 if grep -q "^Package: $PKG$" /repo/dists/stable/main/binary-amd64/Packages; then
                   echo "Checking candidate for $PKG..."
@@ -189,9 +193,35 @@ jobs:
                     echo "ERROR: Failed to resolve $PKG candidate!" >&2
                     exit 1
                   fi
-                  echo "--> Simulating $PKG download..."
-                  apt-get install -d -y --no-install-recommends "$PKG" > /dev/null
-                  echo "--> APT package download succeeded for $PKG."
+
+                  echo "--> Installing $PKG $CANDIDATE..."
+                  apt-get install -y --no-install-recommends "$PKG"
+                  STATUS=$(dpkg-query -W -f="\${Status}" "$PKG")
+                  if [ "$STATUS" != "install ok installed" ]; then
+                    echo "ERROR: $PKG did not install correctly (status: $STATUS)!" >&2
+                    exit 1
+                  fi
+                  case "$PKG" in
+                    m3tal) test -x /usr/bin/m3tal-api ;;
+                    monster-lab) test -x /usr/bin/monster-lab ;;
+                  esac
+                  echo "--> Installed $PKG $CANDIDATE."
+
+                  echo "--> Removing $PKG..."
+                  apt-get remove -y "$PKG"
+                  STATUS=$(dpkg-query -W -f="\${Status}" "$PKG" 2>/dev/null || true)
+                  if [ "$STATUS" = "install ok installed" ]; then
+                    echo "ERROR: $PKG is still installed after removal!" >&2
+                    exit 1
+                  fi
+                  case "$PKG" in
+                    m3tal)
+                      test ! -e /usr/bin/m3tal-api
+                      test ! -e /lib/systemd/system/m3tal-api.service
+                      ;;
+                    monster-lab) test ! -e /usr/bin/monster-lab ;;
+                  esac
+                  echo "--> Removed $PKG."
                 fi
               done
             '
