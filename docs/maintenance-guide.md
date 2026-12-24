@@ -29,7 +29,7 @@ The M3tal APT repository operates as a static Debian repository hosted directly 
 │   └── main/                           # Structured binary package pool (.deb archives)
 │       └── <package>/                  # One directory per Debian package name
 │           └── <package>_<version>_amd64.deb
-│               # e.g. m3tal/m3tal_0.29.0_amd64.deb
+│               # e.g. m3tal/m3tal_<version>_amd64.deb
 ├── docs/                               # Engineering specifications & manuals
 │   ├── user-setup-guide.md             # End-user installation manual
 │   ├── maintenance-guide.md            # This operations manual
@@ -106,7 +106,7 @@ Live at https://jakej985-rgb.github.io/m3tal-apt-key
 ### Key operational rules
 
 1. **Never hand-edit `dists/` or run `dpkg-scanpackages` in production.** The signing key is only available inside the protected ingest workflow; locally generated unsigned or wrongly-signed metadata will break clients. Local copies of the generation scripts (`generate_indices.py`, `ingest_deb.py`) exist for verification, dry-runs, and testing — not for publishing.
-2. **Pool layout is structured**: each package lives in `pool/main/<package-name>/` with filenames `<package>_<version>_amd64.deb` (underscore separator, e.g. `pool/main/m3tal/m3tal_0.29.0_amd64.deb`). Do not place flat `.deb` files at `pool/main/`.
+2. **Pool layout is structured**: each package lives in `pool/main/<package-name>/` with filenames `<package>_<version>_amd64.deb` (underscore separator, e.g. `pool/main/m3tal/m3tal_<version>_amd64.deb`). Do not place flat `.deb` files at `pool/main/`.
 3. **Atomic commits**: the `.deb`, regenerated `Packages`/`Packages.gz`, `Release`, `InRelease`, `Release.gpg`, and any `registry/packages.yml` update must land in a single commit produced by the ingest workflow.
 
 ### Release metadata format (reference)
@@ -157,7 +157,7 @@ The ingest workflow signs `dists/stable/Release` with the official M3tal GPG sig
 As audited in Phase 0, storing every historical build inside git creates repository bloat (~5.8 GB footprint across 124 builds).
 
 To maintain long-term scalability without breaking existing users:
-1. **Active Stable Version**: The current candidate (e.g. `0.29.0` for `m3tal`) MUST always be preserved.
+1. **Active Stable Version**: The current candidate (the highest `m3tal` version in the `Packages` index) MUST always be preserved.
 2. **Previous Versions Window**: Preserve the **5 most recent minor/patch releases** for rollback purposes.
 3. **Explicitly Pinned Releases**: Any version flagged in production manifests must be pinned and retained.
 4. **Obsolete Package Cleanup**:
