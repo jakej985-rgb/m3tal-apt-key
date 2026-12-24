@@ -22,6 +22,7 @@ import os
 import sys
 import time
 import json
+from functools import cmp_to_key
 import gzip
 import shutil
 import hashlib
@@ -37,7 +38,7 @@ CWD = os.path.dirname(os.path.abspath(__file__))
 if CWD not in sys.path:
     sys.path.insert(0, CWD)
 
-from deb_version import latest_package_in_index
+from deb_version import compare_debian_versions, latest_package_in_index
 
 M3TAL_APT_KEY_ROOT = "/home/m3tal/apps/m3tal-apt-key"
 if not os.path.isdir(M3TAL_APT_KEY_ROOT):
@@ -51,6 +52,17 @@ def get_expected_candidate(repo_dir):
     """Return the latest m3tal version from the repository Packages index."""
     packages_index = os.path.join(repo_dir, "dists", "stable", "main", "binary-amd64", "Packages")
     return latest_package_in_index(packages_index, "m3tal")[0]
+
+
+def get_pinned_version(repo_dir):
+    """Return the highest pinned historical version from the retention policy config."""
+    policy_path = os.path.join(repo_dir, "config", "retention-policy.json")
+    with open(policy_path, "r", encoding="utf-8") as f:
+        policy = json.load(f)
+    pinned_versions = policy.get("policy", {}).get("pinned_versions", [])
+    if not pinned_versions:
+        raise ValueError(f"No pinned_versions configured in {policy_path}")
+    return max(pinned_versions, key=cmp_to_key(compare_debian_versions))
 
 
 EXPECTED_CANDIDATE = get_expected_candidate(M3TAL_APT_KEY_ROOT)
@@ -92,6 +104,7 @@ class E2EValidator:
         print("=======================================================")
 
         expected_candidate = get_expected_candidate(self.repo_dir)
+        pinned_version = get_pinned_version(self.repo_dir)
 
         # Container script executing all lifecycle operations
         container_script = f"""
@@ -145,15 +158,15 @@ test -f /etc/m3tal/.env
 echo "[PASS] m3tal core platform package installed (m3tal-api binary + service verified)."
 
 echo "=== Step 7: Version Pinning & Multi-Version Resolution ==="
-# Install specific historical version (0.24.5)
-apt-get install -y --allow-downgrades m3tal=0.24.5
+# Install specific pinned historical version from config/retention-policy.json
+apt-get install -y --allow-downgrades m3tal={pinned_version}
 CURRENT_VER=$(dpkg-query -W -f='${{Version}}' m3tal)
 echo "Current Version after downgrade: $CURRENT_VER"
-if [ "$CURRENT_VER" != "0.24.5" ]; then
-    echo "ERROR: Expected version 0.24.5, got $CURRENT_VER" >&2
+if [ "$CURRENT_VER" != "{pinned_version}" ]; then
+    echo "ERROR: Expected version {pinned_version}, got $CURRENT_VER" >&2
     exit 1
 fi
-echo "[PASS] Pinned historical release 0.24.5 installed successfully."
+echo "[PASS] Pinned historical release {pinned_version} installed successfully."
 
 echo "=== Step 8: Upgrade packages ==="
 apt-get --only-upgrade -y install m3tal

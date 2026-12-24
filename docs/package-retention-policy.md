@@ -11,11 +11,11 @@
 
 ## 1. Executive Summary & Problem Statement
 
-The M3tal APT repository serves as the central Debian package distribution host for the M3tal orchestration ecosystem. The `m3tal` package is currently versioned on the `0.x` line; the current candidate is `0.29.0`. An earlier `1.x` line (`1.0.x` through `1.1.62`) was published historically and has been **retired** — those versions are no longer part of the active index and must not be referenced as current.
+The M3tal APT repository serves as the central Debian package distribution host for the M3tal orchestration ecosystem. The `m3tal` package is currently versioned on the `0.x` line; the current candidate is the highest `m3tal` version in the repository `Packages` index. An earlier `1.x` line (`1.0.x` through `1.1.62`) was published historically and has been **retired** — those versions are no longer part of the active index and must not be referenced as current.
 
 ### 1.1 Empirical Baseline Metrics
-- **Current Pool**: 65 `.deb` packages across six published packages (`m3tal` plus five `m3tal-plugin-*` packages), all `amd64`.
-- **Active Series**: `0.x` releases (`0.1.x` through `0.25.x` for `m3tal`; `0.2.x`–`0.8.x` for plugins).
+- **Current Pool**: every `.deb` package listed in the `Packages` index for the published packages in `registry/packages.yml`, all `amd64`.
+- **Active Series**: `0.x` releases for `m3tal` and the published plugins (see `registry/packages.yml` for current latest versions).
 - **Historical Note**: the retired `1.x` line previously contributed ~124 builds (~2.85 GB working tree, ~5.8 GB total footprint) before pruning; the lessons below remain the governing rationale.
 
 ### 1.2 The Indefinite Growth Hazard
@@ -34,7 +34,7 @@ The M3tal retention engine enforces a deterministic, multi-tiered lifecycle mode
 
 | Tier | Classification | Criteria | Action |
 | :--- | :--- | :--- | :--- |
-| **Tier 0** | **Current Candidate** | Highest semantic Debian version across the entire repository (currently `0.29.0` for `m3tal`). | **Mandatory Retain**. Cannot be pruned under any circumstances. |
+| **Tier 0** | **Current Candidate** | Highest semantic Debian version across the entire repository (currently the highest `m3tal` version in the `Packages` index). | **Mandatory Retain**. Cannot be pruned under any circumstances. |
 | **Tier 1** | **Pinned Milestones** | Explicitly designated landmark or LTS releases (`0.24.0`, `0.24.5`, `0.24.6`, or custom pins). | **Mandatory Retain**. Preserves foundational history and long-term compatibility. |
 | **Tier 2** | **Recent Active Window** | Top $N$ most recent releases within each active or supported series (default $N=5$). | **Retain Active**. Accommodates rollback requirements for existing deployments. |
 | **Tier 3** | **Obsolete / Deprecated** | Releases older than the recent window not covered by milestone pins. | **Prune Candidate**. Transitioned to archive/snapshot manifest and removed from active pool. |
