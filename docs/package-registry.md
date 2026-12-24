@@ -115,6 +115,14 @@ Each entry under `packages:` specifies:
 | `m3tal-plugin-docker-monitor` | `m3tal-plugin-docker-monitor` | `library` | `published` | `0.10.3` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-mesh` | `m3tal-plugin-mesh` | `library` | `published` | `0.8.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-mesh-node` | `m3tal-plugin-mesh-node` | `library` | `published` | `0.7.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-assistant` | `m3tal-plugin-assistant` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-bench` | `m3tal-plugin-bench` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-hba-monitor` | `m3tal-plugin-hba-monitor` | `library` | `published` | `0.16.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-ops-console` | `m3tal-plugin-ops-console` | `library` | `published` | `0.1.3` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-samba-nfs` | `m3tal-plugin-samba-nfs` | `library` | `published` | `0.2.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-smart` | `m3tal-plugin-smart` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-traefik` | `m3tal-plugin-traefik` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-vpn` | `m3tal-plugin-vpn` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-core` | `m3tal-core` | `core-system` | `planned` | `1.0.0` | `amd64` | `jakej985-rgb/m3tal-core` |
 | `m3tal-api` | `m3tal-api` | `service` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-api` |
 | `m3tal-stack` | `m3tal-stack` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-stack` |
