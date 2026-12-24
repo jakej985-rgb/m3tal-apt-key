@@ -54,10 +54,38 @@ jobs:
           name: validation-report
           path: validation-report.json
 
+  baseline-consistency:
+    name: Baseline Structure & Pool Consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Baseline Structure and Pool/Index Consistency Checks
+        run: |
+          python3 - <<'PY'
+          import sys
+
+          sys.path.insert(0, "scripts")
+
+          import verify_baseline
+
+          print(f"Repository root: {verify_baseline.REPO_ROOT}", flush=True)
+          verify_baseline.verify_structure()
+          verify_baseline.verify_pool_and_packages()
+          PY
+
   publish-validation-status:
     name: Mark commit validated and request Pages reconciliation
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.ref != ''
-    needs: [validate-repository, lintian-checks, clean-install-matrix, bootstrap-installer-test]
+    needs: [validate-repository, baseline-consistency, lintian-checks, clean-install-matrix, bootstrap-installer-test]
     permissions:
       contents: write
       statuses: write
