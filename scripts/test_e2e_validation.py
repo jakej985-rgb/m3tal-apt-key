@@ -120,8 +120,11 @@ apt-get update > /dev/null
 apt-get install -y --no-install-recommends curl gnupg ca-certificates > /dev/null
 mkdir -p -m 0700 /root/.gnupg
 
-# Pre-seed system groups required by package maintainer scripts
-groupadd -r docker || true
+# Do not pre-create maintainer-script groups; the package must handle a clean system.
+if getent group docker >/dev/null 2>&1; then
+    echo "ERROR: docker group unexpectedly exists in the clean test container" >&2
+    exit 1
+fi
 
 # Bootstrap keyring and source list
 install -m 0755 -d /etc/apt/keyrings
