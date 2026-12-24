@@ -191,13 +191,13 @@ sudo apt-get install -y m3tal
 ```bash
 apt-cache policy m3tal
 ```
-Example Output:
+Example Output (`<version>` is the current candidate from the `Packages` index):
 ```text
 m3tal:
-  Installed: 0.29.0
-  Candidate: 0.29.0
+  Installed: <version>
+  Candidate: <version>
   Version table:
- *** 0.29.0 500
+ *** <version> 500
         500 https://jakej985-rgb.github.io/m3tal-apt-key stable/main amd64 Packages
         100 /var/lib/dpkg/status
      0.24.5 500
