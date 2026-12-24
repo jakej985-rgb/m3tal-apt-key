@@ -109,11 +109,18 @@ def verify_registry_versions(packages: List[Dict[str, Any]], packages_index_path
     index_versions = load_packages_index_versions(packages_index_path)
     published_count = 0
 
-    registry_names = {pkg.get("name") for pkg in packages if pkg.get("name")}
-    for name in sorted(set(index_versions) - registry_names):
+    registry_by_name = {pkg.get("name"): pkg for pkg in packages if pkg.get("name")}
+    for name in sorted(set(index_versions) - set(registry_by_name)):
         errors.append(
             f"{name}: published package in the Packages index is missing from registry/packages.yml"
         )
+    for name in sorted(set(index_versions) & set(registry_by_name)):
+        status = registry_by_name[name].get("status")
+        if status != "published":
+            errors.append(
+                f"{name}: package in the Packages index has registry status "
+                f"{status!r}, expected 'published'"
+            )
 
     for pkg in packages:
         if pkg.get("status") != "published":
@@ -148,8 +155,9 @@ def verify_registry_versions(packages: List[Dict[str, Any]], packages_index_path
 
     if not errors:
         print(
-            f"    [OK] All {len(index_versions)} indexed packages are registered, and "
-            f"{published_count} published registry versions match the Packages index."
+            f"    [OK] All {len(index_versions)} indexed packages are registered and marked "
+            f"published, and {published_count} published registry versions match the "
+            f"Packages index."
         )
     return errors
 
