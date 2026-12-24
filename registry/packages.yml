@@ -28,27 +28,14 @@ packages:
     auto_publish: true
   metadata:
     latest_version: 0.29.1
-    section: admin
+    section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal - Core platform package for the M3tal ecosystem
+    maintainer: Jake Johnson <jake@m3tal.io>
+    description: 'M3TAL Core — embedded Web GUI dashboard, system monitor, settings,
+      GPU telemetry, and plugin host.
 
-      Installs the m3tal-api binary and m3tal-api.service (port 5050)
-
-      with the web GUI at /gui/ and REST API at /api/v2. Configuration
-
-      lives in /etc/m3tal/.env with state tracked in state.db.
-
-      '
+      All workload features are provided by external plugins.'
   dependencies:
-    runtime:
-    - libc6 (>= 2.31)
-    - ca-certificates
-    - curl
-    recommends:
-    - git
-    - tmux
     build:
     - bash
 - id: m3tal-plugin-compose
@@ -66,19 +53,15 @@ packages:
     auto_publish: true
   metadata:
     latest_version: 0.6.2
-    section: admin
+    section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal plugin for Docker Compose service orchestration and lifecycle
-      management
+    maintainer: M3tal Community <maintainers@m3tal.io>
+    description: 'M3TAL official plugin for m3tal-compose
 
-      Extends the m3tal core platform with compose-based stack supervision.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-docker-monitor
   name: m3tal-plugin-docker-monitor
   source_repo: jakej985-rgb/m3tal-plugins
@@ -94,20 +77,15 @@ packages:
     auto_publish: true
   metadata:
     latest_version: 0.10.3
-    section: admin
+    section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal plugin for Docker container monitoring and telemetry
+    maintainer: M3tal Community <maintainers@m3tal.io>
+    description: 'M3TAL official plugin for m3tal-docker
 
-      Provides container health probes, metrics, and status reporting to the
-
-      m3tal core platform.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-mesh
   name: m3tal-plugin-mesh
   source_repo: jakej985-rgb/m3tal-plugins
@@ -123,18 +101,15 @@ packages:
     auto_publish: true
   metadata:
     latest_version: 0.8.2
-    section: net
+    section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal plugin providing mesh networking and inter-node communication
+    maintainer: M3tal Community <maintainers@m3tal.io>
+    description: 'M3TAL official plugin for m3tal-mesh
 
-      Base mesh plugin for the m3tal core platform.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-mesh-node
   name: m3tal-plugin-mesh-node
   source_repo: jakej985-rgb/m3tal-plugins
@@ -150,18 +125,15 @@ packages:
     auto_publish: true
   metadata:
     latest_version: 0.7.1
-    section: net
+    section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
-    description: 'M3tal plugin for node-level mesh participation
+    maintainer: M3tal Community <maintainers@m3tal.io>
+    description: 'M3TAL official plugin for m3tal-mesh-node
 
-      Per-node mesh agent companion to m3tal-plugin-mesh.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal-plugin-mesh
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-assistant
   name: m3tal-plugin-assistant
   source_repo: jakej985-rgb/m3tal-plugins
@@ -179,16 +151,13 @@ packages:
     latest_version: 0.2.2
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-assistant
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-bench
   name: m3tal-plugin-bench
   source_repo: jakej985-rgb/m3tal-plugins
@@ -206,16 +175,13 @@ packages:
     latest_version: 0.2.2
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-bench
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-hba-monitor
   name: m3tal-plugin-hba-monitor
   source_repo: jakej985-rgb/m3tal-plugins
@@ -233,16 +199,13 @@ packages:
     latest_version: 0.16.1
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-hba-monitor
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
     - smartmontools
 - id: m3tal-plugin-ops-console
   name: m3tal-plugin-ops-console
@@ -261,16 +224,13 @@ packages:
     latest_version: 0.1.3
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-ops-console
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-samba-nfs
   name: m3tal-plugin-samba-nfs
   source_repo: jakej985-rgb/m3tal-plugins
@@ -288,16 +248,13 @@ packages:
     latest_version: 0.2.1
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-samba-nfs
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-smart
   name: m3tal-plugin-smart
   source_repo: jakej985-rgb/m3tal-plugins
@@ -315,16 +272,13 @@ packages:
     latest_version: 0.2.2
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-smart
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-traefik
   name: m3tal-plugin-traefik
   source_repo: jakej985-rgb/m3tal-plugins
@@ -342,16 +296,13 @@ packages:
     latest_version: 0.2.2
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-traefik
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-plugin-vpn
   name: m3tal-plugin-vpn
   source_repo: jakej985-rgb/m3tal-plugins
@@ -369,16 +320,13 @@ packages:
     latest_version: 0.2.2
     section: utils
     priority: optional
-    maintainer: M3tal-Creates <jakej985@gmail.com>
-    homepage: https://jakej985-rgb.github.io/m3tal-apt-key/
+    maintainer: M3tal Community <maintainers@m3tal.io>
     description: 'M3TAL official plugin for m3tal-vpn
 
-      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
-
-      '
+      Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.'
   dependencies:
     runtime:
-    - m3tal
+    - m3tal (>= 0.3.0)
 - id: m3tal-core
   name: m3tal-core
   source_repo: jakej985-rgb/m3tal-core
@@ -488,15 +436,15 @@ packages:
     homepage: https://jakej985-rgb.github.io/M3tal-Hub/Monster-Lab/
     description: 'Hands-on offline STEM robotics learning studio for kids.
 
+      Hands-on offline STEM robotics learning studio for kids.
+
       Features 12 guided lessons, 38 sensor components, 20 build projects,
 
-      and physical serial hardware companion.
-
-      '
+      24 troubleshooting challenges, and physical serial hardware companion.'
   dependencies:
     runtime:
     - libc6 (>= 2.31)
-    - libgtk-3-0
+    - libgtk-3-0 (>= 3.24)
     - libglib2.0-0
     - libserialport0
 - id: red-music-locker
