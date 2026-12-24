@@ -68,7 +68,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Baseline Structure and Pool/Index Consistency Checks
+      - name: Run Baseline Structure, Compressed Index, and Pool/Index Consistency Checks
         run: |
           python3 - <<'PY'
           import sys
@@ -79,6 +79,7 @@ jobs:
 
           print(f"Repository root: {verify_baseline.REPO_ROOT}", flush=True)
           verify_baseline.verify_structure()
+          verify_baseline.verify_packages_gzip()
           verify_baseline.verify_pool_and_packages()
           PY
 

@@ -56,6 +56,27 @@ def compute_hashes(file_path):
         "size": os.path.getsize(file_path),
     }
 
+def verify_packages_gzip():
+    print("--> Verifying Packages.gz matches Packages...")
+    packages_path = os.path.join(MAIN_BIN_DIR, "Packages")
+    gz_path = os.path.join(MAIN_BIN_DIR, "Packages.gz")
+    assert os.path.isfile(packages_path), f"Missing Packages index: {packages_path}"
+    assert os.path.isfile(gz_path), f"Missing compressed index: {gz_path}"
+
+    try:
+        with gzip.open(gz_path, "rb") as gz_in:
+            decompressed = gz_in.read()
+    except (OSError, EOFError, gzip.BadGzipFile) as exc:
+        raise AssertionError(f"Unable to read Packages.gz: {exc}") from exc
+
+    with open(packages_path, "rb") as p_in:
+        original = p_in.read()
+    assert decompressed == original, (
+        "Packages.gz does not match Packages after decompression "
+        f"({len(decompressed)} bytes != {len(original)} bytes)"
+    )
+    print("    [OK] Packages.gz decompresses byte-for-byte to Packages.")
+
 def verify_structure():
     print("--> 1. Verifying repository filesystem structure...")
     required_files = [
@@ -114,11 +135,7 @@ def verify_release_hashes():
         assert gz_size == gz_hashes["size"], f"Packages.gz size mismatch in {sec}"
 
     # Decompress Packages.gz and compare byte-for-byte with Packages
-    with gzip.open(os.path.join(MAIN_BIN_DIR, "Packages.gz"), "rb") as gz_in:
-        decompressed = gz_in.read()
-    with open(os.path.join(MAIN_BIN_DIR, "Packages"), "rb") as p_in:
-        original = p_in.read()
-    assert decompressed == original, "Decompressed Packages.gz does not match Packages"
+    verify_packages_gzip()
     print("    [OK] Release checksums (MD5, SHA1, SHA256, SHA512) and gzip integrity verified.")
 
 def verify_gpg_signatures():
