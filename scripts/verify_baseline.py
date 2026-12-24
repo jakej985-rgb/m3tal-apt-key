@@ -5,6 +5,7 @@ Phase 0 Deliverable: Audits and verifies all metadata, checksums, GPG signatures
 clean-system APT functionality, and edge-case behaviors without modifying repository files.
 """
 
+import argparse
 import os
 import sys
 import hashlib
@@ -19,18 +20,25 @@ if SCRIPT_DIR not in sys.path:
 
 from deb_version import latest_package_in_index
 
-# Determine target repository root
-TARGET_DIR = "/home/m3tal/apps/m3tal-apt-key"
-if not os.path.isdir(TARGET_DIR):
-    TARGET_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "m3tal-apt-key"))
+DEFAULT_REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, os.pardir))
 
-REPO_ROOT = TARGET_DIR
+REPO_ROOT = DEFAULT_REPO_ROOT
 DIST_DIR = os.path.join(REPO_ROOT, "dists", "stable")
 MAIN_BIN_DIR = os.path.join(DIST_DIR, "main", "binary-amd64")
 POOL_DIR = os.path.join(REPO_ROOT, "pool", "main")
 PACKAGES_INDEX = os.path.join(MAIN_BIN_DIR, "Packages")
 
 EXPECTED_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
+
+
+def configure_repo_root(repo_root):
+    """Set repository paths from an explicit repository root."""
+    global REPO_ROOT, DIST_DIR, MAIN_BIN_DIR, POOL_DIR, PACKAGES_INDEX
+    REPO_ROOT = os.path.abspath(repo_root)
+    DIST_DIR = os.path.join(REPO_ROOT, "dists", "stable")
+    MAIN_BIN_DIR = os.path.join(DIST_DIR, "main", "binary-amd64")
+    POOL_DIR = os.path.join(REPO_ROOT, "pool", "main")
+    PACKAGES_INDEX = os.path.join(MAIN_BIN_DIR, "Packages")
 
 
 def get_latest_m3tal_package():
@@ -398,17 +406,53 @@ def verify_installer():
     assert "Distribution verified: ubuntu" in res_ubu.stdout, "Distribution not verified as ubuntu"
     print("    [OK] Confirmed install.sh --dry-run on clean Ubuntu 24.04: distribution, arch, keyring, and source verified.")
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Run M3tal APT repository baseline verification checks."
+    )
+    parser.add_argument(
+        "--repo-root",
+        default=DEFAULT_REPO_ROOT,
+        help=f"Repository root directory (default: {DEFAULT_REPO_ROOT})",
+    )
+    parser.add_argument(
+        "--checks",
+        nargs="+",
+        choices=(
+            "structure",
+            "gzip",
+            "release-hashes",
+            "gpg-signatures",
+            "pool-packages",
+            "multi-distro-apt",
+            "postinst",
+            "installer",
+        ),
+        help="Run only the selected checks (default: all checks)",
+    )
+    args = parser.parse_args(argv)
+    if not os.path.isdir(args.repo_root):
+        parser.error(f"Repository root does not exist: {args.repo_root}")
+    configure_repo_root(args.repo_root)
+
+    checks = {
+        "structure": verify_structure,
+        "gzip": verify_packages_gzip,
+        "release-hashes": verify_release_hashes,
+        "gpg-signatures": verify_gpg_signatures,
+        "pool-packages": verify_pool_and_packages,
+        "multi-distro-apt": verify_multi_distro_apt,
+        "postinst": verify_package_postinst_and_dependencies,
+        "installer": verify_installer,
+    }
+    selected_checks = args.checks or list(checks)
+
     print("==================================================")
     print(" M3tal APT Repository Baseline Verification Suite")
     print("==================================================")
-    verify_structure()
-    verify_release_hashes()
-    verify_gpg_signatures()
-    verify_pool_and_packages()
-    verify_multi_distro_apt()
-    verify_package_postinst_and_dependencies()
-    verify_installer()
+    print(f"Repository root: {REPO_ROOT}")
+    for check in selected_checks:
+        checks[check]()
     print("==================================================")
     print(" ✅ All baseline repository audits and tests PASSED!")
     print("==================================================")
