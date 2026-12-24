@@ -150,13 +150,23 @@ jobs:
 
       - name: Inspect Latest Debian Package
         run: |
+          set -euo pipefail
           LATEST_DEB=$(find pool/main -name "*.deb" | sort -V | tail -n 1)
           echo "Inspecting latest package artifact: ${LATEST_DEB}"
           dpkg-deb -I "${LATEST_DEB}"
-          
+
           echo "Running Lintian inspection..."
           # Suppress bad-distribution-in-changes-file since debs are published independently
-          lintian --suppress-tags bad-distribution-in-changes-file,unstripped-binary-or-object,binary-without-manpage "${LATEST_DEB}" || true
+          LINTIAN_OUTPUT=$(lintian --suppress-tags bad-distribution-in-changes-file,unstripped-binary-or-object,binary-without-manpage "${LATEST_DEB}" 2>&1 || true)
+          printf '%s\n' "${LINTIAN_OUTPUT}"
+
+          FAIL_TAGS="arch-dependent-file-in-usr-share|executable-not-elf-or-script|file-in-usr-local|package-contains-unsafe-symlink|script-with-language-extension"
+          if printf '%s\n' "${LINTIAN_OUTPUT}" | grep -Eq "^[A-Z]: [^ ]+: (${FAIL_TAGS})( |$)"; then
+            echo "Failing on important Lintian tags:" >&2
+            printf '%s\n' "${LINTIAN_OUTPUT}" | grep -E "^[A-Z]: [^ ]+: (${FAIL_TAGS})( |$)" >&2
+            exit 1
+          fi
+          echo "No failing important Lintian tags found."
 
   clean-install-matrix:
     name: Clean Container Installation
