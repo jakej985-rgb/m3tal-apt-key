@@ -62,7 +62,7 @@ Each entry under `packages:` specifies:
     retention_count: 10                 # Number of historical releases to retain
     auto_publish: true                  # Eligible for CI automated publication
   metadata:
-    latest_version: "0.29.0"            # Current latest package version
+    latest_version: "<version>"          # Current latest package version
     section: "admin"                    # Debian archive section
     priority: "optional"                # Debian package priority
     maintainer: "M3tal-Creates <jakej985@gmail.com>"
@@ -110,15 +110,15 @@ Each entry under `packages:` specifies:
 
 | Package ID | Debian Name | Type | Status | Latest Version | Supported Arch | Source Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `m3tal` | `m3tal` | `service` | `published` | `0.29.0` | `amd64` | `jakej985-rgb/m3tal-apt-key` |
-| `m3tal-plugin-compose` | `m3tal-plugin-compose` | `library` | `published` | `0.6.0` | `amd64` | `jakej985-rgb/m3tal-plugins` |
-| `m3tal-plugin-docker-monitor` | `m3tal-plugin-docker-monitor` | `library` | `published` | `0.8.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
-| `m3tal-plugin-mesh` | `m3tal-plugin-mesh` | `library` | `published` | `0.5.0` | `amd64` | `jakej985-rgb/m3tal-plugins` |
-| `m3tal-plugin-mesh-node` | `m3tal-plugin-mesh-node` | `library` | `published` | `0.4.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal` | `m3tal` | `service` | `published` | `0.29.1` | `amd64` | `jakej985-rgb/m3tal-apt-key` |
+| `m3tal-plugin-compose` | `m3tal-plugin-compose` | `library` | `published` | `0.6.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-docker-monitor` | `m3tal-plugin-docker-monitor` | `library` | `published` | `0.10.3` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-mesh` | `m3tal-plugin-mesh` | `library` | `published` | `0.8.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-mesh-node` | `m3tal-plugin-mesh-node` | `library` | `published` | `0.7.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-core` | `m3tal-core` | `core-system` | `planned` | `1.0.0` | `amd64` | `jakej985-rgb/m3tal-core` |
 | `m3tal-api` | `m3tal-api` | `service` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-api` |
 | `m3tal-stack` | `m3tal-stack` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/m3tal-stack` |
-| `monster-lab` | `monster-lab` | `desktop` | `planned` | `0.1.4` | `amd64` | `jakej985-rgb/Monster-Lab` |
+| `monster-lab` | `monster-lab` | `desktop` | `published` | `0.8.0` | `amd64` | `jakej985-rgb/Monster-Lab` |
 | `red-music-locker` | `red-music-locker` | `service` | `planned` | `1.0.0` | `amd64` | `jakej985-rgb/red-music-locker` |
 | `shop-manager` | `shop-manager` | `desktop` | `planned` | `0.0.1` | `amd64` | `jakej985-rgb/shop-manager` |
 | `specs-n-parts` | `specs-n-parts` | `desktop` | `planned` | `0.0.1` | `amd64` | `jakej985-rgb/specs-n-parts` |
