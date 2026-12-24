@@ -1,0 +1,22 @@
+name: Restore executable mode
+on:
+  push:
+    branches: [ fix/drift-audit-followups ]
+permissions:
+  contents: write
+jobs:
+  fix-mode:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/drift-audit-followups
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          chmod +x scripts/test_e2e_validation.py
+          git rm .github/workflows/tmp-fix-mode.yml
+          git add scripts/test_e2e_validation.py
+          git commit -m "chore: preserve executable mode on e2e validation script"
+          git push
