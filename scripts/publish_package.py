@@ -17,7 +17,7 @@ import datetime
 import tempfile
 import subprocess
 import argparse
-from typing import Dict, List, Set, Optional, Tuple
+from typing import Callable, Dict, List, Set, Optional, Tuple
 
 # Import local modules
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -238,6 +238,7 @@ class AptPublisher:
         gnupghome: Optional[str] = None,
         valid_until_days: Optional[int] = None,
         sign: bool = False,
+        pre_sign_check: Optional[Callable[[str], None]] = None,
     ) -> Dict[str, str]:
         """
         Regenerate Packages, Packages.gz, Release, and optionally InRelease / Release.gpg.
@@ -370,6 +371,9 @@ class AptPublisher:
             release_file = os.path.join(stage_dists, "Release")
             with open(release_file, "w", encoding="utf-8") as f:
                 f.write(release_str)
+
+            if pre_sign_check is not None:
+                pre_sign_check(stage_dists)
 
             # GPG Signing
             if sign:

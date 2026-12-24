@@ -13,13 +13,14 @@ Supports:
 import os
 import sys
 import shutil
+import gzip
 import urllib.request
 import tempfile
 import argparse
 import subprocess
 import re
 import yaml
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
@@ -32,6 +33,14 @@ if SCRIPT_DIR not in sys.path:
 from publish_package import AptPublisher, compute_file_digests
 from validate_package import validate_debian_package, extract_control_from_deb
 from deb_version import compare_debian_versions
+from verify_registry_docs import (
+    DOC_TABLE_SPECS,
+    load_registry,
+    normalize_multiline,
+    parse_dependencies,
+    verify_doc_table,
+    verify_registry_versions,
+)
 
 DEFAULT_KEY_FINGERPRINT = "5F84FE50A40111C981410E11775AD1473BF25102"
 
@@ -54,8 +63,49 @@ def find_default_signing_key() -> Optional[str]:
     return None
 
 
-def update_registry_manifest(package_name: str, new_version: str, pool_path: str, repo_dir: str = REPO_ROOT):
-    """Update registry/packages.yml with newly published package version and status."""
+def refresh_registry_metadata(pkg: Dict[str, Any], control_fields: Dict[str, str]) -> None:
+    """Refresh registry metadata and dependencies from .deb control fields."""
+    metadata = pkg.setdefault("metadata", {})
+    for key, field in (
+        ("section", "Section"),
+        ("priority", "Priority"),
+        ("maintainer", "Maintainer"),
+    ):
+        if field in control_fields:
+            metadata[key] = control_fields[field]
+
+    homepage = control_fields.get("Homepage")
+    if homepage:
+        metadata["homepage"] = homepage
+    else:
+        metadata.pop("homepage", None)
+
+    if "Description" in control_fields:
+        metadata["description"] = normalize_multiline(control_fields["Description"])
+
+    dependencies = pkg.setdefault("dependencies", {})
+    for category, field in (
+        ("runtime", "Depends"),
+        ("recommends", "Recommends"),
+        ("suggests", "Suggests"),
+    ):
+        values = parse_dependencies(control_fields.get(field))
+        if values:
+            dependencies[category] = values
+        else:
+            dependencies.pop(category, None)
+    if not dependencies:
+        pkg.pop("dependencies", None)
+
+
+def update_registry_manifest(
+    package_name: str,
+    new_version: str,
+    pool_path: str,
+    repo_dir: str = REPO_ROOT,
+    control_fields: Optional[Dict[str, str]] = None,
+):
+    """Update registry/packages.yml with published version, status, and metadata."""
     registry_path = os.path.join(repo_dir, "registry", "packages.yml")
     if not os.path.exists(registry_path):
         return
@@ -79,13 +129,57 @@ def update_registry_manifest(package_name: str, new_version: str, pool_path: str
                 pkg["status"] = "published"
                 publication = pkg.setdefault("publication", {})
                 publication["pool_path"] = os.path.dirname(pool_path)
+                if control_fields is not None:
+                    refresh_registry_metadata(pkg, control_fields)
                 updated = True
                 print(f"--> [REGISTRY] Updated registry entry for '{package_name}' to v{metadata['latest_version']} (status: published)")
             break
 
     if updated:
         with open(registry_path, "w", encoding="utf-8") as f:
-            yaml.dump(registry, f, sort_keys=False, default_flow_style=False)
+            yaml.dump(registry, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+
+
+def verify_publish_drift(repo_dir: str, stage_dists: str, check_registry: bool = True) -> None:
+    """Verify registry, generated Packages metadata, docs tables, and Packages.gz before signing."""
+    errors: List[str] = []
+    packages = load_registry(os.path.join(repo_dir, "registry", "packages.yml")) if check_registry else []
+    discovered = False
+
+    for component in sorted(os.listdir(stage_dists)):
+        component_path = os.path.join(stage_dists, component)
+        if not os.path.isdir(component_path):
+            continue
+        for entry in sorted(os.listdir(component_path)):
+            if not entry.startswith("binary-"):
+                continue
+            discovered = True
+            bin_dir = os.path.join(component_path, entry)
+            packages_path = os.path.join(bin_dir, "Packages")
+            gz_path = os.path.join(bin_dir, "Packages.gz")
+            if check_registry:
+                errors.extend(verify_registry_versions(packages, packages_path))
+            try:
+                with open(packages_path, "rb") as packages_file:
+                    expected = packages_file.read()
+                with gzip.open(gz_path, "rb") as gz_file:
+                    actual = gz_file.read()
+            except (OSError, EOFError, gzip.BadGzipFile) as exc:
+                errors.append(f"{entry}: failed to verify Packages.gz: {exc}")
+            else:
+                if actual != expected:
+                    errors.append(f"{entry}: Packages.gz does not match Packages after decompression")
+
+    if not discovered:
+        errors.append("No binary package indexes were generated")
+
+    if check_registry and os.path.isdir(os.path.join(repo_dir, "docs")):
+        for spec in DOC_TABLE_SPECS:
+            errors.extend(verify_doc_table(packages, repo_dir, spec))
+
+    if errors:
+        raise RuntimeError("Pre-sign drift checks failed:\n  - " + "\n  - ".join(errors))
+    print("    [OK] Pre-sign drift checks passed: registry, index metadata, docs, and Packages.gz are consistent.")
 
 
 def ingest_deb_file(
@@ -224,11 +318,20 @@ def ingest_deb_file(
         )
         rel_staged = os.path.relpath(staged_path, repo_dir)
         if update_registry:
-            update_registry_manifest(pkg_name, pkg_ver, rel_staged, repo_dir=repo_dir)
+            update_registry_manifest(
+                pkg_name,
+                pkg_ver,
+                rel_staged,
+                repo_dir=repo_dir,
+                control_fields=fields,
+            )
         index_info = publisher.generate_indexes(
             gpg_key_id=signing_key,
             gpg_passphrase=passphrase,
             sign=True,
+            pre_sign_check=lambda stage_dists: verify_publish_drift(
+                repo_dir, stage_dists, check_registry=update_registry
+            ),
         )
         print(f"    [OK] Indices updated ({index_info['package_count']} packages for {index_info['architectures']}).")
         print(f"    [OK] Cryptographically signed InRelease and Release.gpg with key {signing_key}.")
@@ -332,7 +435,7 @@ def ingest_from_repo(repo_path: str, **kwargs) -> Dict[str, Any]:
 
 
 def ingest_from_url(url: str, **kwargs) -> Dict[str, Any]:
-    """Download .deb from URL to temp directory and ingest."""
+    """Download .deb from URL to temp directory and ingest it."""
     print(f"Downloading package from: {url} ...")
     with tempfile.TemporaryDirectory(prefix="m3tal_deb_dl_") as tmp_dir:
         filename = url.split("?")[0].split("/")[-1]
