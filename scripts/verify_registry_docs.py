@@ -74,39 +74,122 @@ def load_registry(path: str) -> List[Dict[str, Any]]:
     return packages
 
 
-def load_packages_index_versions(path: str) -> Dict[str, List[str]]:
-    """Return all indexed versions grouped by package name."""
-    versions: Dict[str, List[str]] = {}
+def parse_packages_index(path: str) -> List[Dict[str, str]]:
+    """Return all RFC822 package records from the Packages index."""
+    entries: List[Dict[str, str]] = []
     entry: Dict[str, str] = {}
-
-    def record(current: Dict[str, str]) -> None:
-        name = current.get("Package")
-        version = current.get("Version")
-        if name and version:
-            versions.setdefault(name, []).append(version)
+    field: Optional[str] = None
 
     with open(path, "r", encoding="utf-8") as index_file:
         for line in index_file:
             text = line.rstrip("\r\n")
             if not text.strip():
                 if entry:
-                    record(entry)
+                    entries.append(entry)
                     entry = {}
+                    field = None
                 continue
             if text.startswith((" ", "\t")):
+                if field is not None:
+                    entry[field] = f"{entry.get(field, '')}\n{text.strip()}"
                 continue
             if ":" in text:
                 key, value = text.split(":", 1)
-                entry[key.strip()] = value.strip()
+                field = key.strip()
+                entry[field] = value.strip()
     if entry:
-        record(entry)
+        entries.append(entry)
 
+    return entries
+
+
+def load_packages_index_versions(path: str) -> Dict[str, List[str]]:
+    """Return all indexed versions grouped by package name."""
+    versions: Dict[str, List[str]] = {}
+    for entry in parse_packages_index(path):
+        name = entry.get("Package")
+        version = entry.get("Version")
+        if name and version:
+            versions.setdefault(name, []).append(version)
     return versions
+
+
+def normalize_multiline(value: Optional[str]) -> str:
+    lines = [line.strip() for line in str(value or "").splitlines()]
+    while lines and not lines[-1]:
+        lines.pop()
+    while lines and not lines[0]:
+        lines.pop(0)
+    return "\n".join(lines)
+
+
+def parse_dependencies(value: Optional[str]) -> List[str]:
+    return [part.strip() for part in str(value or "").split(",") if part.strip()]
+
+
+def verify_package_metadata(name: str, pkg: Dict[str, Any], entry: Dict[str, str]) -> List[str]:
+    errors: List[str] = []
+    metadata = package_metadata(pkg)
+
+    for label, field in (
+        ("section", "Section"),
+        ("priority", "Priority"),
+        ("maintainer", "Maintainer"),
+        ("homepage", "Homepage"),
+    ):
+        expected = entry.get(field, "")
+        actual = str(metadata.get(label, "") or "")
+        if actual != expected:
+            errors.append(
+                f"{name}: registry metadata.{label} is {actual!r}, Packages index has {expected!r}"
+            )
+
+    expected_description = normalize_multiline(entry.get("Description"))
+    actual_description = normalize_multiline(metadata.get("description"))
+    if actual_description != expected_description:
+        errors.append(f"{name}: registry metadata.description does not match the Packages index description")
+
+    architecture = entry.get("Architecture")
+    supported = pkg.get("supported_architectures") or []
+    if architecture and architecture not in supported:
+        errors.append(
+            f"{name}: Packages index architecture {architecture!r} is not in registry supported_architectures"
+        )
+
+    dependencies = pkg.get("dependencies")
+    if not isinstance(dependencies, dict):
+        dependencies = {}
+    for category, field in (
+        ("runtime", "Depends"),
+        ("recommends", "Recommends"),
+        ("suggests", "Suggests"),
+    ):
+        expected = parse_dependencies(entry.get(field))
+        raw_actual = dependencies.get(category) or []
+        if isinstance(raw_actual, list):
+            actual = [str(dep).strip() for dep in raw_actual]
+        else:
+            actual = raw_actual
+        if actual != expected:
+            errors.append(
+                f"{name}: registry dependencies.{category} is {actual!r}, "
+                f"Packages index {field} is {expected!r}"
+            )
+
+    return errors
 
 
 def verify_registry_versions(packages: List[Dict[str, Any]], packages_index_path: str) -> List[str]:
     errors: List[str] = []
-    index_versions = load_packages_index_versions(packages_index_path)
+    index_entries = parse_packages_index(packages_index_path)
+    index_versions: Dict[str, List[str]] = {}
+    latest_entries: Dict[tuple, Dict[str, str]] = {}
+    for entry in index_entries:
+        name = entry.get("Package")
+        version = entry.get("Version")
+        if name and version:
+            index_versions.setdefault(name, []).append(version)
+            latest_entries[(name, version)] = entry
     published_count = 0
 
     registry_by_name = {pkg.get("name"): pkg for pkg in packages if pkg.get("name")}
@@ -153,11 +236,15 @@ def verify_registry_versions(packages: List[Dict[str, Any]], packages_index_path
                 f"highest Packages index version {highest}"
             )
 
+        entry = latest_entries.get((name, highest))
+        if entry is not None:
+            errors.extend(verify_package_metadata(name, pkg, entry))
+
     if not errors:
         print(
             f"    [OK] All {len(index_versions)} indexed packages are registered and marked "
-            f"published, and {published_count} published registry versions match the "
-            f"Packages index."
+            f"published, and {published_count} published registry entries match the "
+            f"Packages index metadata."
         )
     return errors
 
