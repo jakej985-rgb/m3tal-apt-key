@@ -321,34 +321,34 @@ def verify_multi_distro_apt():
             os.remove(keyring_path)
 
 def verify_package_postinst_and_dependencies():
-    print("--> 6. Auditing package installation lifecycle (postinst) & dependencies...")
+    print("--> 6. Verifying package installation lifecycle (postinst) & dependencies...")
     if shutil.which("docker") is None:
         print("    [SKIP] Docker not available, skipping postinst execution.")
         return
 
     _, latest_deb = get_latest_m3tal_package()
 
-    # Test 6a: Attempting dpkg -i on clean Debian 12 without docker group
-    cmd_fail_no_docker = (
+    # Verify m3tal installs and removes on a clean system without a docker group
+    cmd_clean_install = (
         f"docker run --rm "
         f"-v '{REPO_ROOT}':/repo:ro "
-        f"debian:bookworm-slim bash -c 'dpkg -i /repo/{latest_deb}'"
+        f"debian:bookworm-slim bash -c '"
+        f"set -e\n"
+        f"! getent group docker\n"
+        f"dpkg -i /repo/{latest_deb}\n"
+        f"! getent group docker\n"
+        f"getent group m3tal\n"
+        f"test -x /usr/bin/m3tal-api\n"
+        f"dpkg -r m3tal\n"
+        f"test ! -e /usr/bin/m3tal-api\n"
+        f"'"
     )
-    res = subprocess.run(cmd_fail_no_docker, shell=True, capture_output=True, text=True)
-    assert res.returncode != 0 and "invalid group: 'root:docker'" in res.stderr, (
-        f"Expected dpkg -i to fail on missing docker group, got code {res.returncode}: {res.stderr}"
+    res = subprocess.run(cmd_clean_install, shell=True, capture_output=True, text=True)
+    assert res.returncode == 0, (
+        f"Expected dpkg install/remove to succeed on a clean system without a docker group, "
+        f"got code {res.returncode}: {res.stderr}"
     )
-    print("    [OK] Confirmed postinst defect: dpkg -i fails on clean machine lacking 'docker' system group.")
-
-    # Test 6b: Attempting dpkg -i with docker group present
-    cmd_pass_docker = (
-        f"docker run --rm "
-        f"-v '{REPO_ROOT}':/repo:ro "
-        f"debian:bookworm-slim bash -c 'groupadd -r docker && dpkg -i /repo/{latest_deb}'"
-    )
-    res = subprocess.run(cmd_pass_docker, shell=True, capture_output=True, text=True)
-    assert res.returncode == 0, f"Expected dpkg -i to succeed when docker group exists, failed: {res.stderr}"
-    print("    [OK] Confirmed postinst success: dpkg -i completes cleanly when docker group is pre-provisioned.")
+    print("    [OK] m3tal installs and removes cleanly on Debian 12 without a docker group.")
 
 def verify_installer():
     print("--> 7. Auditing install.sh universal bootstrap execution...")
