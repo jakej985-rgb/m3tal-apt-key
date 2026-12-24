@@ -73,18 +73,9 @@ jobs:
 
       - name: Run Baseline Structure, Compressed Index, and Pool/Index Consistency Checks
         run: |
-          python3 - <<'PY'
-          import sys
-
-          sys.path.insert(0, "scripts")
-
-          import verify_baseline
-
-          print(f"Repository root: {verify_baseline.REPO_ROOT}", flush=True)
-          verify_baseline.verify_structure()
-          verify_baseline.verify_packages_gzip()
-          verify_baseline.verify_pool_and_packages()
-          PY
+          python3 scripts/verify_baseline.py \
+            --repo-root "$PWD" \
+            --checks structure gzip pool-packages
 
   registry-docs-consistency:
     name: Registry & Documentation Consistency
