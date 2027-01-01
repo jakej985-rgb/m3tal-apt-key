@@ -117,7 +117,7 @@ Each entry under `packages:` specifies:
 | `m3tal-plugin-mesh-node` | `m3tal-plugin-mesh-node` | `library` | `published` | `0.7.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-assistant` | `m3tal-plugin-assistant` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-bench` | `m3tal-plugin-bench` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |
-| `m3tal-plugin-hba-monitor` | `m3tal-plugin-hba-monitor` | `library` | `published` | `0.16.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
+| `m3tal-plugin-hba-monitor` | `m3tal-plugin-hba-monitor` | `library` | `published` | `0.17.0` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-ops-console` | `m3tal-plugin-ops-console` | `library` | `published` | `0.1.3` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-samba-nfs` | `m3tal-plugin-samba-nfs` | `library` | `published` | `0.2.1` | `amd64` | `jakej985-rgb/m3tal-plugins` |
 | `m3tal-plugin-smart` | `m3tal-plugin-smart` | `library` | `published` | `0.2.2` | `amd64` | `jakej985-rgb/m3tal-plugins` |

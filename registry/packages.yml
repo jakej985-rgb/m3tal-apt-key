@@ -196,7 +196,7 @@ packages:
     retention_count: 5
     auto_publish: true
   metadata:
-    latest_version: 0.16.1
+    latest_version: 0.17.0
     section: utils
     priority: optional
     maintainer: M3tal Community <maintainers@m3tal.io>

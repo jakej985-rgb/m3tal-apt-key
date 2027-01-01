@@ -1605,6 +1605,22 @@ SHA512: 9df928d2851ffe7ddcc97a9a9ba4b40b92f591df16d7e78689c25a014efc448b173bee72
 Description: M3TAL official plugin for m3tal-hba-monitor
  Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
 
+Package: m3tal-plugin-hba-monitor
+Architecture: amd64
+Version: 0.17.0
+Priority: optional
+Section: utils
+Maintainer: M3tal Community <maintainers@m3tal.io>
+Depends: m3tal (>= 0.3.0), smartmontools
+Filename: pool/main/m3tal-plugin-hba-monitor/m3tal-plugin-hba-monitor_0.17.0_amd64.deb
+Size: 3055966
+MD5sum: c07c1ad66495bbc6a16f7be994d64917
+SHA1: 23dbf53d87e8fa44e93e4dae7fc9cd8e4ba26b7f
+SHA256: c823018eb67cf25f10495154ea09e683d4f005a23b9a05546ad455d81c48de41
+SHA512: 4ac55f69359abafab69077c809829cce4266dbc03316b6dc0e64c9475292ac739ff3b212e4b03c0b835ac88f9d53453bfda5823f64bd6a8bbb010a4f2b8945a8
+Description: M3TAL official plugin for m3tal-hba-monitor
+ Standalone external plugin for the M3TAL Linux Supervisor and Control Plane.
+
 Package: m3tal-plugin-mesh
 Architecture: amd64
 Version: 0.2.0
