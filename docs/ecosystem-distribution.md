@@ -151,7 +151,7 @@ This repo does not build application binaries and does not supervise installed s
 | `m3tal-plugin-assistant` | `0.2.2` | published | `jakej985-rgb/m3tal-plugins` | Local AI assistant plugin |
 | `m3tal-plugin-bench` | `0.2.2` | published | `jakej985-rgb/m3tal-plugins` | System benchmark plugin |
 | `m3tal-plugin-hba-monitor` | `0.17.0` | published | `jakej985-rgb/m3tal-plugins` | HBA monitoring plugin |
-| `m3tal-plugin-ops-console` | `0.1.3` | published | `jakej985-rgb/m3tal-plugins` | Operations console plugin |
+| `m3tal-plugin-ops-console` | `0.2.0` | published | `jakej985-rgb/m3tal-plugins` | Operations console plugin |
 | `m3tal-plugin-samba-nfs` | `0.2.1` | published | `jakej985-rgb/m3tal-plugins` | Samba/NFS file share plugin |
 | `m3tal-plugin-smart` | `0.2.2` | published | `jakej985-rgb/m3tal-plugins` | SMART disk telemetry plugin |
 | `m3tal-plugin-traefik` | `0.2.2` | published | `jakej985-rgb/m3tal-plugins` | Traefik reverse proxy plugin |
