@@ -307,6 +307,116 @@ class TestIngestionPipeline(unittest.TestCase):
         token = ""
         self.assertFalse(bool(token), "Empty token must evaluate to False and block silent publishing")
 
+    def _write_docs_and_registry(self, include_drifted_other=False):
+        packages = [
+            {
+                "id": "monster-lab",
+                "name": "monster-lab",
+                "type": "desktop",
+                "status": "planned",
+                "source_repo": "jakej985-rgb/Monster-Lab",
+                "supported_architectures": ["amd64"],
+                "publication": {
+                    "component": "main",
+                    "distribution": "stable",
+                    "pool_path": "pool/main/monster-lab",
+                },
+                "metadata": {"latest_version": "0.1.4"},
+            }
+        ]
+        pr_rows = [
+            "| `monster-lab` | `monster-lab` | `desktop` | `planned` | `0.1.4` | `amd64` | `jakej985-rgb/Monster-Lab` |"
+        ]
+        eco_rows = [
+            "| `monster-lab` | `0.1.4` | planned | `jakej985-rgb/Monster-Lab` | STEM robotics studio |"
+        ]
+        if include_drifted_other:
+            packages.append({
+                "id": "other-app",
+                "name": "other-app",
+                "type": "cli",
+                "status": "planned",
+                "source_repo": "jakej985-rgb/other-app",
+                "supported_architectures": ["amd64"],
+                "metadata": {"latest_version": "0.2.0"},
+            })
+            pr_rows.append(
+                "| `other-app` | `other-app` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/other-app` |"
+            )
+            eco_rows.append(
+                "| `other-app` | `0.1.0` | planned | `jakej985-rgb/other-app` | Other app |"
+            )
+        with open(self.registry_file, "w", encoding="utf-8") as f:
+            yaml.safe_dump({"version": "1.0.0", "packages": packages}, f, sort_keys=False)
+
+        docs_dir = os.path.join(self.test_dir, "docs")
+        os.makedirs(docs_dir, exist_ok=True)
+        pr_path = os.path.join(docs_dir, "package-registry.md")
+        eco_path = os.path.join(docs_dir, "ecosystem-distribution.md")
+        with open(pr_path, "w", encoding="utf-8") as f:
+            f.write(
+                "| Package ID | Debian Name | Type | Status | Latest Version | Supported Arch | Source Repository |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                + "\n".join(pr_rows)
+                + "\n"
+            )
+        with open(eco_path, "w", encoding="utf-8") as f:
+            f.write(
+                "| Package | Latest | Status | Source Repo | Notes |\n"
+                "| :--- | :--- | :--- | :--- | :--- |\n"
+                + "\n".join(eco_rows)
+                + "\n"
+            )
+        return pr_path, eco_path
+
+    def test_ingest_syncs_doc_tables_and_passes_drift_checks(self):
+        """Ingesting a package updates registry and both doc tables before signing."""
+        pr_path, eco_path = self._write_docs_and_registry()
+        res = ingest_deb_file(
+            self.deb_file,
+            repo_dir=self.test_dir,
+            expected_sha256=self.deb_sha256,
+            key_id=self.test_fingerprint,
+            passphrase="",
+        )
+        self.assertEqual(res["version"], "0.3.0")
+        with open(pr_path, "r", encoding="utf-8") as f:
+            self.assertIn(
+                "| `monster-lab` | `monster-lab` | `desktop` | `published` | `0.3.0` | `amd64` | `jakej985-rgb/Monster-Lab` |",
+                f.read(),
+            )
+        with open(eco_path, "r", encoding="utf-8") as f:
+            self.assertIn(
+                "| `monster-lab` | `0.3.0` | published | `jakej985-rgb/Monster-Lab` | STEM robotics studio |",
+                f.read(),
+            )
+
+    def test_ingest_rolls_back_docs_on_unrelated_drift_failure(self):
+        """Pre-sign drift failure on another package rolls back target doc updates."""
+        pr_path, eco_path = self._write_docs_and_registry(include_drifted_other=True)
+        with open(pr_path, "r", encoding="utf-8") as f:
+            orig_pr = f.read()
+        with open(eco_path, "r", encoding="utf-8") as f:
+            orig_eco = f.read()
+        with open(self.registry_file, "r", encoding="utf-8") as f:
+            orig_reg = f.read()
+
+        with self.assertRaises(RuntimeError) as ctx:
+            ingest_deb_file(
+                self.deb_file,
+                repo_dir=self.test_dir,
+                expected_sha256=self.deb_sha256,
+                key_id=self.test_fingerprint,
+                passphrase="",
+            )
+        self.assertIn("other-app", str(ctx.exception))
+        with open(pr_path, "r", encoding="utf-8") as f:
+            self.assertEqual(f.read(), orig_pr)
+        with open(eco_path, "r", encoding="utf-8") as f:
+            self.assertEqual(f.read(), orig_eco)
+        with open(self.registry_file, "r", encoding="utf-8") as f:
+            self.assertEqual(f.read(), orig_reg)
+
 
 if __name__ == "__main__":
     unittest.main()

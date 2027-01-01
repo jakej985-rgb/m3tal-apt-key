@@ -161,7 +161,7 @@ jobs:
               exit 1
             fi
             python3 scripts/validate_repository.py --strict --skip-container-test
-            git add pool/ dists/ registry/packages.yml
+            git add pool/ dists/ registry/packages.yml docs/package-registry.md docs/ecosystem-distribution.md
             git commit -m "feat(repo): publish ${PKG_ID} ${PKG_VERSION} to central repository [skip ci]"
             if git push origin HEAD:main; then
               echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
