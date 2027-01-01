@@ -38,6 +38,7 @@ from verify_registry_docs import (
     load_registry,
     normalize_multiline,
     parse_dependencies,
+    sync_doc_table,
     verify_doc_table,
     verify_registry_versions,
 )
@@ -138,6 +139,28 @@ def update_registry_manifest(
     if updated:
         with open(registry_path, "w", encoding="utf-8") as f:
             yaml.dump(registry, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+
+
+def sync_doc_tables_for_package(package_name: str, repo_dir: str = REPO_ROOT) -> List[str]:
+    """Update documentation package tables for a single ingested package from registry/packages.yml."""
+    registry_path = os.path.join(repo_dir, "registry", "packages.yml")
+    if not os.path.isfile(registry_path):
+        return []
+
+    packages = load_registry(registry_path)
+    target_pkg = next(
+        (pkg for pkg in packages if pkg.get("id") == package_name or pkg.get("name") == package_name),
+        None,
+    )
+    if target_pkg is None:
+        return []
+
+    updated_docs: List[str] = []
+    for spec in DOC_TABLE_SPECS:
+        if sync_doc_table(target_pkg, repo_dir, spec):
+            updated_docs.append(spec["path"])
+            print(f"--> [DOCS] Synced {spec['path']} row for '{package_name}'")
+    return updated_docs
 
 
 def verify_publish_drift(repo_dir: str, stage_dists: str, check_registry: bool = True) -> None:
@@ -299,6 +322,13 @@ def ingest_deb_file(
         with open(registry_path, "rb") as registry_file:
             registry_backup = registry_file.read()
 
+    doc_backups: Dict[str, bytes] = {}
+    for spec in DOC_TABLE_SPECS:
+        doc_path = os.path.join(repo_dir, spec["path"])
+        if os.path.isfile(doc_path):
+            with open(doc_path, "rb") as doc_file:
+                doc_backups[doc_path] = doc_file.read()
+
     dists_path = os.path.join(repo_dir, "dists", "stable")
     dists_existed = os.path.isdir(dists_path)
     dists_backup = None
@@ -325,6 +355,7 @@ def ingest_deb_file(
                 repo_dir=repo_dir,
                 control_fields=fields,
             )
+            sync_doc_tables_for_package(pkg_name, repo_dir=repo_dir)
         index_info = publisher.generate_indexes(
             gpg_key_id=signing_key,
             gpg_passphrase=passphrase,
@@ -370,6 +401,11 @@ def ingest_deb_file(
             os.replace(restore_path, registry_path)
         elif os.path.isfile(registry_path):
             os.remove(registry_path)
+        for doc_path, backup_bytes in doc_backups.items():
+            fd, restore_path = tempfile.mkstemp(prefix="doc-rollback-", dir=os.path.dirname(doc_path))
+            with os.fdopen(fd, "wb") as restored:
+                restored.write(backup_bytes)
+            os.replace(restore_path, doc_path)
         if os.path.isdir(dists_path):
             shutil.rmtree(dists_path)
         if dists_existed and dists_backup:

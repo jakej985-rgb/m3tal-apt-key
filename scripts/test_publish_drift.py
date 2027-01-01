@@ -9,7 +9,7 @@ import unittest
 
 import yaml
 
-from ingest_deb import verify_publish_drift
+from ingest_deb import sync_doc_tables_for_package, verify_publish_drift
 
 
 PACKAGES_CONTENT = (
@@ -135,6 +135,102 @@ class TestPublishDriftChecks(unittest.TestCase):
         self.assert_drift_error(
             "binary-amd64: Packages.gz does not match Packages after decompression"
         )
+
+    def write_docs(self, package_registry_rows, ecosystem_rows):
+        docs_dir = os.path.join(self.test_dir, "docs")
+        os.makedirs(docs_dir, exist_ok=True)
+        pr_path = os.path.join(docs_dir, "package-registry.md")
+        eco_path = os.path.join(docs_dir, "ecosystem-distribution.md")
+        with open(pr_path, "w", encoding="utf-8") as f:
+            f.write(
+                "| Package ID | Debian Name | Type | Status | Latest Version | Supported Arch | Source Repository |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                + "\n".join(package_registry_rows)
+                + "\n"
+            )
+        with open(eco_path, "w", encoding="utf-8") as f:
+            f.write(
+                "| Package | Latest | Status | Source Repo | Notes |\n"
+                "| :--- | :--- | :--- | :--- | :--- |\n"
+                + "\n".join(ecosystem_rows)
+                + "\n"
+            )
+        return pr_path, eco_path
+
+    def test_sync_doc_tables_updates_only_target_row_and_preserves_formatting(self):
+        pkg = self.registry_package()
+        pkg["type"] = "desktop"
+        pkg["source_repo"] = "jakej985-rgb/Monster-Lab"
+        other = {
+            "id": "other-app",
+            "name": "other-app",
+            "type": "cli",
+            "status": "planned",
+            "source_repo": "jakej985-rgb/other-app",
+            "supported_architectures": ["amd64"],
+            "metadata": {"latest_version": "0.2.0"},
+        }
+        self.write_registry(packages=[pkg, other])
+        pr_path, eco_path = self.write_docs(
+            [
+                "| `monster-lab` | `monster-lab` | `desktop` | `planned` | `0.9.0` | `amd64` | `jakej985-rgb/Monster-Lab` |",
+                "| `other-app` | `other-app` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/other-app` |",
+            ],
+            [
+                "| `monster-lab` | `0.9.0` | planned | `jakej985-rgb/Monster-Lab` | STEM robotics studio |",
+                "| `other-app` | `0.1.0` | planned | `jakej985-rgb/other-app` | Unrelated note |",
+            ],
+        )
+
+        updated = sync_doc_tables_for_package("monster-lab", repo_dir=self.test_dir)
+        self.assertEqual(
+            updated,
+            ["docs/package-registry.md", "docs/ecosystem-distribution.md"],
+        )
+
+        with open(pr_path, "r", encoding="utf-8") as f:
+            pr_text = f.read()
+        self.assertIn(
+            "| `monster-lab` | `monster-lab` | `desktop` | `published` | `1.0.0` | `amd64` | `jakej985-rgb/Monster-Lab` |",
+            pr_text,
+        )
+        self.assertIn(
+            "| `other-app` | `other-app` | `cli` | `planned` | `0.1.0` | `amd64` | `jakej985-rgb/other-app` |",
+            pr_text,
+        )
+
+        with open(eco_path, "r", encoding="utf-8") as f:
+            eco_text = f.read()
+        self.assertIn(
+            "| `monster-lab` | `1.0.0` | published | `jakej985-rgb/Monster-Lab` | STEM robotics studio |",
+            eco_text,
+        )
+        self.assertIn(
+            "| `other-app` | `0.1.0` | planned | `jakej985-rgb/other-app` | Unrelated note |",
+            eco_text,
+        )
+
+        # Drift in the unrelated row must still fail pre-sign checks.
+        self.assert_drift_error(
+            "docs/package-registry.md: other-app column 'Latest Version' is '0.1.0', expected '0.2.0'"
+        )
+
+    def test_sync_doc_tables_rejects_unsafe_table_characters(self):
+        pkg = self.registry_package()
+        pkg["type"] = "cli"
+        pkg["source_repo"] = "jakej985-rgb/bad|repo"
+        self.write_registry(packages=[pkg])
+        self.write_docs(
+            [
+                "| `monster-lab` | `monster-lab` | `cli` | `published` | `1.0.0` | `amd64` | `jakej985-rgb/Monster-Lab` |",
+            ],
+            [
+                "| `monster-lab` | `1.0.0` | published | `jakej985-rgb/Monster-Lab` | Note |",
+            ],
+        )
+        with self.assertRaises(ValueError) as context:
+            sync_doc_tables_for_package("monster-lab", repo_dir=self.test_dir)
+        self.assertIn("unsafe Markdown table character", str(context.exception))
 
 
 if __name__ == "__main__":

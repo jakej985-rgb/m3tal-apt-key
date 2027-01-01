@@ -5,6 +5,7 @@ import argparse
 import os
 import re
 import sys
+import tempfile
 from functools import cmp_to_key
 from typing import Any, Dict, List, Optional
 
@@ -299,6 +300,102 @@ def parse_markdown_table(path: str, expected_headers: List[str], key_header: str
         rows[key] = row
 
     return rows
+
+
+def sync_doc_table(
+    pkg: Dict[str, Any],
+    repo_root: str,
+    spec: Dict[str, Any],
+) -> bool:
+    """Update a single package's existing row in a documentation table from its registry entry."""
+    path = os.path.join(repo_root, spec["path"])
+    if not os.path.isfile(path):
+        return False
+
+    headers = spec["headers"]
+    key_header = spec["key_header"]
+    fields = spec["fields"]
+    target_key = fields[key_header](pkg)
+    if not target_key:
+        return False
+
+    with open(path, "r", encoding="utf-8", newline="") as doc_file:
+        lines = doc_file.readlines()
+
+    header_index: Optional[int] = None
+    for index, line in enumerate(lines):
+        if not line.lstrip().startswith("|"):
+            continue
+        parsed_headers = [normalize_cell(cell) for cell in split_markdown_row(line)]
+        if parsed_headers == headers:
+            header_index = index
+            break
+
+    if header_index is None:
+        raise ValueError(f"{path}: missing table with headers: {headers}")
+    if header_index + 1 >= len(lines):
+        raise ValueError(f"{path}: table header has no separator row")
+
+    separator = split_markdown_row(lines[header_index + 1])
+    if not all(re.match(r"^:?-+:?$", cell.strip()) for cell in separator):
+        raise ValueError(f"{path}: table header is not followed by a Markdown separator")
+
+    changed = False
+    for index in range(header_index + 2, len(lines)):
+        line = lines[index]
+        if not line.lstrip().startswith("|"):
+            break
+        raw_cells = split_markdown_row(line)
+        if len(raw_cells) != len(headers):
+            raise ValueError(
+                f"{path}: table row has {len(raw_cells)} columns, expected {len(headers)}: {line.strip()}"
+            )
+        key_idx = headers.index(key_header)
+        if normalize_cell(raw_cells[key_idx]) != str(target_key):
+            continue
+
+        updated_cells = list(raw_cells)
+        row_changed = False
+        for col_idx, header in enumerate(headers):
+            if header not in fields:
+                continue
+            expected_value = str(fields[header](pkg))
+            if "|" in expected_value or "`" in expected_value:
+                raise ValueError(
+                    f"{spec['path']}: unsafe Markdown table character in {target_key} column '{header}': {expected_value!r}"
+                )
+            existing_raw = raw_cells[col_idx]
+            if normalize_cell(existing_raw) == expected_value:
+                continue
+            if len(existing_raw) >= 2 and existing_raw.startswith("`") and existing_raw.endswith("`"):
+                updated_cells[col_idx] = f"`{expected_value}`"
+            else:
+                updated_cells[col_idx] = expected_value
+            row_changed = True
+
+        if row_changed:
+            if line.endswith("\r\n"):
+                ending = "\r\n"
+            elif line.endswith("\n"):
+                ending = "\n"
+            else:
+                ending = ""
+            lines[index] = f"| {' | '.join(updated_cells)} |{ending}"
+            changed = True
+        break
+
+    if changed:
+        fd, tmp_path = tempfile.mkstemp(prefix="doc-sync-", dir=os.path.dirname(path))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="") as out_file:
+                out_file.writelines(lines)
+            os.replace(tmp_path, path)
+        except Exception:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+            raise
+
+    return changed
 
 
 def verify_doc_table(
